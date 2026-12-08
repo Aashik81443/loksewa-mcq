@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d6e">
+<title>Lok Sewa Computer Engineer MCQ Practice</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --text:#1b2430; --muted:#5f6b7a; --line:#dde3ea;
+  --brand:#0b3d6e; --brand-soft:#e6eef7; --ok:#1e7d46; --ok-soft:#e3f4ea;
+  --bad:#b3261e; --bad-soft:#fbe7e6; --warn:#8a5a00; --warn-soft:#fff3d6;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f141a; --card:#18202a; --text:#e6ebf1; --muted:#9aa7b6; --line:#2a3542;
+    --brand:#7fb3e6; --brand-soft:#1d2b3b; --ok:#5fcf8e; --ok-soft:#163323;
+    --bad:#f08a82; --bad-soft:#3a1b19; --warn:#e8bf5a; --warn-soft:#3a2f14;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px calc(90px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+@media (prefers-color-scheme: dark){header.top{background:#0b2238}}
+header.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:17px;margin:0;flex:1;font-weight:650}
+header.top .back{background:rgba(255,255,255,.15);border:0;border-radius:10px;padding:6px 12px;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--brand)}
+.stat span{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme: dark){.tab.on{color:#0f141a}}
+.day{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:8px 0}
+.day.today{border:2px solid var(--brand)}
+.day.locked{opacity:.55}
+.day .num{flex:none;width:48px;height:48px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1.1}
+.day .num small{font-size:10px;font-weight:500}
+.day .info{flex:1;min-width:0}
+.day .t{font-weight:600;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin-top:4px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.mid{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.none{background:var(--brand-soft);color:var(--brand)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-weight:650;font-size:16px;background:var(--brand);color:#fff;margin:8px 0}
+@media (prefers-color-scheme: dark){.btn{color:#0f141a}}
+.btn.ghost{background:var(--card);color:var(--brand);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left}
+.mode button.on{border-color:var(--brand);background:var(--brand-soft)}
+.mode b{display:block}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:650;color:var(--brand)}
+.timer.low{color:var(--bad)}
+.qtext{font-size:18px;font-weight:600;margin:6px 0 12px;white-space:pre-wrap}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--brand);font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-size:16px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .l{background:var(--bad);color:#fff}
+.explain{border-left:4px solid var(--brand);background:var(--brand-soft);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:15px}
+.navbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.navbar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.navbar button{flex:1;border-radius:12px;padding:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.navbar button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme: dark){.navbar button.primary{color:#0f141a}}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:8px}
+.palette button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 0;font-size:14px}
+.palette button.ans{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.palette button.cur{outline:2px solid var(--brand)}
+.palette button.r{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.palette button.w{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.big{font-size:44px;font-weight:800;color:var(--brand);text-align:center;margin:6px 0 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-top:10px}
+.grid4 div{border-radius:10px;padding:8px 4px;font-size:13px}
+.grid4 b{display:block;font-size:20px}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-child{border-top:0}
+.rev .yours{color:var(--bad)}
+.rev .corr{color:var(--ok)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--brand);font-weight:600}
+.md table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.md blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:6px}
+.md ul,.md ol{padding-left:22px;margin:6px 0}
+.center{text-align:center}
+.empty{padding:30px 10px;text-align:center;color:var(--muted)}
+footer{text-align:center;font-size:12px;color:var(--muted);margin:20px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <button class="back" id="backBtn" hidden aria-label="Back">‹ Back</button>
+  <h1 id="title">Lok Sewa Computer Engineer</h1>
+</div></header>
+<main class="wrap" id="app"><div class="empty">Loading…</div></main>
+<div class="navbar" id="navbar" hidden><div class="in" id="navin"></div></div>
+
+<script>
+"use strict";
+/* ---------- settings ---------- */
+const EXAM_START = new Date("2027-03-17T14:00:00+05:45"); // Paper I, 2083/12/03
+const NEGATIVE = 0.2;           // marks lost per wrong answer
+const SECONDS_PER_Q = 54;       // Paper I pace: 100 questions in 90 minutes
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let results = store.get("lsmcq.results", {});   // { "1": {best, last, attempts, wrong:[idx], at} }
+let settings = store.get("lsmcq.settings", { mode: "practice", filter: "all" });
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(3, "0");
+function fmtDate(iso){ const d = new Date(iso + "T00:00:00"); return d.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }); }
+function todayISO(){ const d = new Date(); const o = new Date(d.getTime() - d.getTimezoneOffset()*60000); return o.toISOString().slice(0,10); }
+function net(c, w){ return Math.round((c - NEGATIVE * w) * 10) / 10; }
+function pillFor(r, total){
+  if (!r) return '<span class="pill none">Not attempted</span>';
+  const pct = r.best / total * 100;
+  const cls = pct >= 70 ? "ok" : pct >= 50 ? "mid" : "bad";
+  return `<span class="pill ${cls}">Best ${r.best}/${total} · ${r.attempts} attempt${r.attempts > 1 ? "s" : ""}</span>`;
+}
+/* tiny markdown: bold, italics-free, lists, tables, blockquote */
+function md(text){
+  const lines = esc(text).split("\n"); let out = [], list = null, table = [];
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const flushList = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(r => !/^\|\s*-/.test(r)).map(r => r.replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim())));
+    out.push("<table>" + rows.map((r, i) => "<tr>" + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("") + "</table>");
+    table = [];
+  };
+  for (const raw of lines){
+    const l = raw.trimEnd();
+    if (l.startsWith("|")){ flushList(); table.push(l); continue; } else flushTable();
+    let m;
+    if ((m = l.match(/^\s*[-*]\s+(.*)/))){ if (list !== "ul"){ flushList(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    if ((m = l.match(/^\s*\d+\.\s+(.*)/))){ if (list !== "ol"){ flushList(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    flushList();
+    if (l.startsWith("&gt; ")){ out.push(`<blockquote>${inline(l.slice(5))}</blockquote>`); continue; }
+    if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+  }
+  flushList(); flushTable();
+  return `<div class="md">${out.join("")}</div>`;
+}
+
+/* ---------- data ---------- */
+let INDEX = [];
+const cache = {};
+async function loadIndex(){ const r = await fetch("data/index.json", { cache: "no-cache" }); INDEX = await r.json(); }
+async function loadDay(d){
+  if (cache[d]) return cache[d];
+  const r = await fetch(`data/day${pad(d)}.json`, { cache: "no-cache" });
+  if (!r.ok) throw new Error("not found");
+  return (cache[d] = await r.json());
+}
+
+/* ---------- views ---------- */
+let timerId = null;
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function setHeader(title, back){ $("#title").textContent = title; $("#backBtn").hidden = !back; }
+function setNav(html){ const nb = $("#navbar"); if (!html){ nb.hidden = true; $("#navin").innerHTML = ""; return; } nb.hidden = false; $("#navin").innerHTML = html; }
+
+function viewHome(){
+  stopTimer(); setHeader("Lok Sewa Computer Engineer", false); setNav("");
+  const now = new Date();
+  const daysLeft = Math.max(0, Math.ceil((EXAM_START - now) / 86400000));
+  const avail = INDEX.filter(d => d.count);
+  const done = avail.filter(d => results[d.day]);
+  const avgPct = done.length ? Math.round(done.reduce((s, d) => s + results[d.day].best / d.count * 100, 0) / done.length) : 0;
+  const today = todayISO();
+  const todayEntry = INDEX.find(d => d.date === today);
+  let list = INDEX;
+  if (settings.filter === "available") list = avail;
+  if (settings.filter === "todo") list = avail.filter(d => !results[d.day]);
+  if (settings.filter === "weak") list = avail.filter(d => results[d.day] && results[d.day].best / d.count < 0.7);
+  const tabs = [["all","All days"],["available","Available"],["todo","Not done"],["weak","Below 70%"]]
+    .map(([k, t]) => `<button class="tab ${settings.filter === k ? "on" : ""}" data-filter="${k}">${t}</button>`).join("");
+  $("#app").innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${daysLeft}</b><span>days to exam</span></div>
+      <div class="stat"><b>${done.length}/${avail.length}</b><span>sets done</span></div>
+      <div class="stat"><b>${avgPct}%</b><span>average best</span></div>
+    </div>
+    ${todayEntry ? `<div class="card"><div class="small muted">Today · Day ${todayEntry.day}</div><div style="font-weight:650">${esc(todayEntry.topic)}</div>
+      ${todayEntry.count ? `<button class="btn" data-day="${todayEntry.day}">Start today's ${todayEntry.count} questions</button>` : `<div class="small muted" style="margin-top:6px">Questions for today are not added yet.</div>`}</div>` : ""}
+    <div class="tabs">${tabs}</div>
+    ${list.length ? list.map(d => `
+      <button class="day ${d.date === today ? "today" : ""} ${d.count ? "" : "locked"}" data-day="${d.day}" ${d.count ? "" : "disabled"}>
+        <div class="num">${d.day}<small>${fmtDate(d.date).split(" ").slice(1).join(" ")}</small></div>
+        <div class="info"><div class="t">${esc(d.topic)}</div>
+          ${d.count ? pillFor(results[d.day], d.count) : '<span class="pill none">Coming soon</span>'}</div>
+      </button>`).join("") : '<div class="empty">Nothing here yet.</div>'}
+    <footer>Paper I: 2083/12/03 (17 March 2027) · Paper II: 2083/12/04 · 2:00 PM<br>Scoring: +1 correct, −${NEGATIVE} wrong, 0 skipped<br>
+    <button class="tab" id="resetBtn" style="margin-top:10px">Reset all scores</button></footer>`;
+  document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { settings.filter = b.dataset.filter; store.set("lsmcq.settings", settings); viewHome(); });
+  document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { location.hash = `#/day/${b.dataset.day}`; });
+  $("#resetBtn").onclick = () => { if (confirm("Delete all saved scores on this phone?")){ results = {}; store.set("lsmcq.results", results); viewHome(); } };
+}
+
+async function viewDay(d){
+  stopTimer(); setNav("");
+  let data;
+  try{ data = await loadDay(d); }catch(e){ setHeader(`Day ${d}`, true); $("#app").innerHTML = '<div class="empty">Questions for this day are not added yet.</div>'; return; }
+  setHeader(`Day ${d}`, true);
+  const r = results[d];
+  const n = data.questions.length;
+  const wrongN = r && r.wrong ? r.wrong.length : 0;
+  const mins = Math.round(n * SECONDS_PER_Q / 60);
+  $("#app").innerHTML = `
+    <div class="card">
+      <div class="small muted">${fmtDate(data.date)} · ${n} questions</div>
+      <div style="font-weight:650;font-size:17px;margin-top:2px">${esc(data.topic)}</div>
+      <div style="margin-top:6px">${pillFor(r, n)}${r ? ` <span class="small muted">Last: ${r.last}/${n}</span>` : ""}</div>
+    </div>
+    <div class="mode">
+      <button data-mode="practice" class="${settings.mode === "practice" ? "on" : ""}"><b>Practice</b><span class="small muted">See the answer after each question</span></button>
+      <button data-mode="exam" class="${settings.mode === "exam" ? "on" : ""}"><b>Exam</b><span class="small muted">Timed (${mins} min), results at the end</span></button>
+    </div>
+    <button class="btn" id="startAll">Start all ${n} questions</button>
+    ${wrongN ? `<button class="btn ghost" id="startWrong">Retry my ${wrongN} wrong/skipped</button>` : ""}
+    <button class="btn ghost" id="shuffle">Start shuffled</button>
+    ${data.written ? `<div class="card"><div class="sec">Written practice</div>${md("> " + data.written.q)}
+      <details><summary>Show answer outline</summary>${md(data.written.outline)}</details></div>` : ""}`;
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { settings.mode = b.dataset.mode; store.set("lsmcq.settings", settings); viewDay(d); });
+  const all = data.questions.map((_, i) => i);
+  $("#startAll").onclick = () => startQuiz(d, data, all);
+  $("#shuffle").onclick = () => startQuiz(d, data, all.slice().sort(() => Math.random() - 0.5));
+  if (wrongN) $("#startWrong").onclick = () => startQuiz(d, data, r.wrong.slice(), true);
+}
+
+let Q = null; // current quiz state
+function startQuiz(d, data, order, retry){
+  Q = { d, data, order, i: 0, ans: {}, revealed: {}, mode: settings.mode, retry: !!retry,
+        endAt: settings.mode === "exam" ? Date.now() + order.length * SECONDS_PER_Q * 1000 : null };
+  if (Q.endAt){ timerId = setInterval(tick, 1000); }
+  renderQ();
+}
+function tick(){
+  if (!Q || !Q.endAt) return;
+  const left = Math.max(0, Math.round((Q.endAt - Date.now()) / 1000));
+  const t = $("#timer");
+  if (t){ t.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; t.classList.toggle("low", left < 60); }
+  if (left <= 0){ stopTimer(); finish(); }
+}
+function renderQ(){
+  const { data, order, i, mode } = Q;
+  const qi = order[i], q = data.questions[qi];
+  const chosen = Q.ans[qi];
+  const shown = mode === "practice" && Q.revealed[qi];
+  setHeader(`Day ${Q.d} · ${Q.retry ? "Retry" : mode === "exam" ? "Exam" : "Practice"}`, true);
+  const answered = Object.keys(Q.ans).length;
+  $("#app").innerHTML = `
+    <div class="qhead"><span>Question ${i + 1} of ${order.length}</span>${Q.endAt ? '<span class="timer" id="timer">…</span>' : `<span>${answered} answered</span>`}</div>
+    <div class="progress"><i style="width:${(i + 1) / order.length * 100}%"></i></div>
+    ${q.s ? `<div class="sec">${esc(q.s)}</div>` : ""}
+    <div class="qtext">${esc(q.q)}</div>
+    ${q.o.map((o, k) => {
+      let cls = "";
+      if (shown){ if (k === q.a) cls = "right"; else if (k === chosen) cls = "wrong"; }
+      else if (k === chosen) cls = "sel";
+      return `<button class="opt ${cls}" data-k="${k}" ${shown ? "disabled" : ""}><span class="l">${"abcd"[k]}</span><span>${esc(o)}</span></button>`;
+    }).join("")}
+    ${shown ? `<div class="explain"><b>${chosen === q.a ? "Correct." : chosen === undefined ? "Skipped." : "Wrong."}</b> ${esc(q.e)}</div>` : ""}
+    <details ${Q.paletteOpen ? "open" : ""} id="pal"><summary>All questions</summary><div class="palette">
+      ${order.map((x, k) => {
+        let c = "";
+        if (mode === "practice" && Q.revealed[x]) c = Q.ans[x] === data.questions[x].a ? "r" : "w";
+        else if (Q.ans[x] !== undefined) c = "ans";
+        return `<button class="${c} ${k === i ? "cur" : ""}" data-go="${k}">${k + 1}</button>`;
+      }).join("")}</div></details>
+    <button class="btn ghost" id="finishBtn" style="margin-top:14px">Finish and see result</button>`;
+  if (Q.endAt) tick();
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (mode === "practice"){ Q.ans[qi] = k; Q.revealed[qi] = true; }
+    else { if (Q.ans[qi] === k) delete Q.ans[qi]; else Q.ans[qi] = k; }  // tap again to clear in exam mode
+    renderQ();
+  });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { Q.i = +b.dataset.go; renderQ(); window.scrollTo(0, 0); });
+  $("#pal").addEventListener("toggle", e => { Q.paletteOpen = e.target.open; });
+  $("#finishBtn").onclick = () => {
+    const left = order.length - Object.keys(Q.ans).length;
+    if (left && !confirm(`${left} question${left > 1 ? "s" : ""} not answered. Finish anyway?`)) return;
+    finish();
+  };
+  const last = i === order.length - 1;
+  const showRevealBtn = mode === "practice" && !shown;
+  setNav(`<button id="prevBtn" ${i === 0 ? "disabled" : ""}>‹ Prev</button>
+    ${showRevealBtn ? '<button id="skipBtn">Skip</button>' : ""}
+    <button class="primary" id="nextBtn">${last ? "Finish" : "Next ›"}</button>`);
+  $("#prevBtn").onclick = () => { if (Q.i > 0){ Q.i--; renderQ(); window.scrollTo(0, 0); } };
+  if (showRevealBtn) $("#skipBtn").onclick = () => { Q.revealed[qi] = true; renderQ(); };
+  $("#nextBtn").onclick = () => { if (last) $("#finishBtn").click(); else { Q.i++; renderQ(); window.scrollTo(0, 0); } };
+}
+function finish(){
+  stopTimer();
+  const { d, data, order } = Q;
+  let c = 0, w = 0, s = 0; const wrong = [];
+  order.forEach(qi => {
+    const a = Q.ans[qi];
+    if (a === undefined){ s++; wrong.push(qi); }
+    else if (a === data.questions[qi].a) c++;
+    else { w++; wrong.push(qi); }
+  });
+  const score = net(c, w);
+  if (!Q.retry && order.length === data.questions.length){
+    const prev = results[d] || { best: -Infinity, attempts: 0 };
+    results[d] = { best: Math.max(prev.best, score), last: score, attempts: prev.attempts + 1, wrong, at: Date.now() };
+  } else if (results[d]){
+    // retry: drop questions now answered correctly from the wrong list
+    results[d].wrong = (results[d].wrong || []).filter(x => wrong.includes(x) || !order.includes(x));
+  }
+  store.set("lsmcq.results", results);
+  Q.result = { c, w, s, score, wrong };
+  viewResult(false);
+}
+function viewResult(onlyWrong){
+  const { d, data, order, result } = Q;
+  const n = order.length;
+  setHeader(`Day ${d} · Result`, true);
+  const pct = Math.round(result.score / n * 100);
+  const msg = pct >= 70 ? "Great work. Keep it up." : pct >= 50 ? "Good. Revise the explanations for the ones you missed." : "Re-read today's notes, then retry the wrong ones.";
+  const list = order.filter(qi => !onlyWrong || result.wrong.includes(qi));
+  $("#app").innerHTML = `
+    <div class="card center">
+      <div class="small muted">Net score (−${NEGATIVE} per wrong)</div>
+      <div class="big">${result.score} / ${n}</div>
+      <div class="muted">${pct}% · ${msg}</div>
+      <div class="grid4">
+        <div style="background:var(--ok-soft);color:var(--ok)"><b>${result.c}</b>correct</div>
+        <div style="background:var(--bad-soft);color:var(--bad)"><b>${result.w}</b>wrong</div>
+        <div style="background:var(--brand-soft);color:var(--brand)"><b>${result.s}</b>skipped</div>
+        <div style="background:var(--warn-soft);color:var(--warn)"><b>−${Math.round(result.w * NEGATIVE * 10) / 10}</b>penalty</div>
+      </div>
+    </div>
+    ${result.wrong.length ? `<button class="btn" id="retry">Retry ${result.wrong.length} wrong/skipped now</button>` : ""}
+    <div class="tabs"><button class="tab ${onlyWrong ? "" : "on"}" id="showAll">Review all</button><button class="tab ${onlyWrong ? "on" : ""}" id="showWrong">Only mistakes</button></div>
+    <div class="card">${list.length ? list.map(qi => {
+      const q = data.questions[qi], a = Q.ans[qi], ok = a === q.a;
+      return `<div class="rev"><div class="small muted">Q${order.indexOf(qi) + 1}${q.s ? " · " + esc(q.s) : ""} ${ok ? "✅" : a === undefined ? "⏭️" : "❌"}</div>
+        <div style="font-weight:600">${esc(q.q)}</div>
+        ${!ok && a !== undefined ? `<div class="yours small">Your answer: (${"abcd"[a]}) ${esc(q.o[a])}</div>` : ""}
+        <div class="corr small">Correct: (${"abcd"[q.a]}) ${esc(q.o[q.a])}</div>
+        <div class="small muted">${esc(q.e)}</div></div>`;
+    }).join("") : '<div class="empty">No mistakes. Well done!</div>'}</div>`;
+  setNav(`<button id="homeBtn">All days</button><button class="primary" id="againBtn">Day ${d} menu</button>`);
+  $("#homeBtn").onclick = () => { location.hash = "#/"; };
+  $("#againBtn").onclick = () => { viewDay(d); };
+  $("#showAll").onclick = () => viewResult(false);
+  $("#showWrong").onclick = () => viewResult(true);
+  if (result.wrong.length) $("#retry").onclick = () => startQuiz(d, data, result.wrong.slice(), true);
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const m = location.hash.match(/^#\/day\/(\d+)/);
+  if (m) viewDay(+m[1]); else viewHome();
+  window.scrollTo(0, 0);
+}
+$("#backBtn").onclick = () => {
+  if (Q && $("#title").textContent.includes("·") && !Q.result && !confirm("Leave this quiz? Your answers will be lost.")) return;
+  if (location.hash.startsWith("#/day/") && $("#title").textContent.includes("·")) { Q = null; viewDay(+location.hash.split("/")[2]); }
+  else location.hash = "#/";
+};
+window.addEventListener("hashchange", () => { Q = null; route(); });
+loadIndex().then(route).catch(() => { $("#app").innerHTML = '<div class="empty">Could not load questions. If you opened this file directly, host it (GitHub Pages) or run a local server.</div>'; });
+</script>
+</body>
+</html>
