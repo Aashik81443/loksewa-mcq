@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, CalendarDays, BookOpen, PenLine } from "lucide-react";
+import { House, CalendarDays, BookOpen, PenLine, Settings } from "lucide-react";
 
 const ITEMS = [
   { href: "/", label: "Today", icon: House, match: p => p === "/" || p.startsWith("/mistakes") },
   { href: "/days/", label: "Days", icon: CalendarDays, match: p => p.startsWith("/day") },
   { href: "/guide/", label: "Guide", icon: BookOpen, match: p => p.startsWith("/guide") },
   { href: "/written/", label: "Written", icon: PenLine, match: p => p.startsWith("/written") },
+  { href: "/settings/", label: "Settings", icon: Settings, match: p => p.startsWith("/settings") },
 ];
 
 export default function Nav() {

@@ -12,11 +12,16 @@ export const metadata = {
   manifest: "/loksewa-mcq/manifest.json",
   icons: { icon: "/loksewa-mcq/icon.svg", apple: "/loksewa-mcq/icon.svg" },
 };
+// Applies the saved theme before first paint, so pages never flash the wrong colours.
+const THEME_SCRIPT = `try{var t=JSON.parse(localStorage.getItem("lsmcq.theme")||"{}");var e=document.documentElement;if(t.mode&&t.mode!=="system")e.setAttribute("data-mode",t.mode);e.setAttribute("data-accent",t.accent||"blue")}catch(_){}`;
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#003893" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-accent="blue" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <div className="shell">
           <Nav />

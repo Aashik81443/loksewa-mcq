@@ -49,3 +49,22 @@ export async function saveOffline(index, onProgress) {
   for (const u of data) { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) await c.put(u, r); onProgress(++n, total); }
   for (const u of assets) { try { const r = await fetch(u); if (r.ok) await c.put(u, r); } catch {} }
 }
+
+/* ---------- theme ---------- */
+export const ACCENTS = [
+  { id: "blue", name: "Flag blue", light: "#003893", dark: "#8db1ff" },
+  { id: "crimson", name: "Crimson", light: "#b3122e", dark: "#ff8fa0" },
+  { id: "teal", name: "Teal", light: "#0f6e78", dark: "#6fd0da" },
+  { id: "purple", name: "Purple", light: "#5b2a9e", dark: "#c3a3ff" },
+  { id: "saffron", name: "Saffron", light: "#b45309", dark: "#f6b36b" },
+  { id: "slate", name: "Slate", light: "#334155", dark: "#cbd5e1" },
+];
+export function applyTheme({ mode = "system", accent = "blue" } = {}) {
+  const el = document.documentElement;
+  if (mode === "system") el.removeAttribute("data-mode"); else el.setAttribute("data-mode", mode);
+  el.setAttribute("data-accent", accent);
+  const dark = mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const a = ACCENTS.find(x => x.id === accent) || ACCENTS[0];
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#0e131b" : a.light);
+}
