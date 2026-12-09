@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","527","static/chunks/app/guide/%5Bslug%5D/page-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","guide","interview",""],"i":false,"f":[[["",{"children":["guide",{"children":[["slug","interview","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["guide",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["slug","interview","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:T65f,<p>Held after the written result (usually 2–4 months after the exam).</p>
+<h2>Group discussion (10 marks, 30 minutes)</h2>
+<ul>
+<li>Leaderless discussion + individual presentation. Judges: a PSC chair/member, a psychologist and a subject expert.</li>
+<li>Sample topics: energy crisis, poverty alleviation, health insurance, food security, brain drain; also Gen Z movement and good governance, AI and jobs, LDC graduation, remittance dependence.</li>
+<li><strong>Scores well:</strong> clear opening that defines the topic; 2–3 data points; listening and building on others; inviting quiet members; balanced summary.</li>
+<li><strong>Loses marks:</strong> dominating, interrupting, aggression, silence, going off-topic.</li>
+</ul>
+<h2>Interview (30 marks)</h2>
+<p>Prepare 60–90 second answers:</p>
+<ul>
+<li>Introduce yourself, your project and previous job; why you left it for civil service</li>
+<li>Why government rather than private sector or abroad?</li>
+<li>Your final-year project: architecture, your role, what you would improve</li>
+<li>Current IT issues: AI Policy 2082, cyber incidents, Digital Nepal Framework, proposed Nepal IT Service, data centre and cloud</li>
+<li>Technical basics: OSI layers, subnetting, normalisation, deadlock, SDLC, how HTTPS works</li>
+<li>Situations: a ministry website is hacked on a holiday; a senior asks you to bypass procurement rules — answer with law, ethics and escalation</li>
+<li>Civil service basics: code of conduct, right to information, good governance</li>
+</ul>
+<p>Dress formally, carry original certificates, admit when you don&#39;t know, keep answers structured.</p>
+7:["$","div",null,{"children":[["$","$L5",null,{"className":"back","href":"/guide/","children":[["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-chevron-left","children":[["$","path","1wnfg3",{"d":"m15 18-6-6 6-6"}],"$undefined"]}],"Guide"]}],["$","h1",null,{"children":"Group discussion and interview (40 marks)"}],["$","article",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$12"}}]]}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+13:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Group discussion and interview (40 marks) | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L13","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

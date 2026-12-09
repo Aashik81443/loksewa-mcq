@@ -1,0 +1,261 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","day","3",""],"i":false,"f":[[["",{"children":["day",{"children":[["day","3","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["day",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["day","3","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:I[5007,["619","static/chunks/619-ba102abea3e3d0e4.js","692","static/chunks/692-93cf66d4501b909b.js","304","static/chunks/app/day/%5Bday%5D/page-df7ba27cd8b9e01e.js"],"default"]
+13:Ted3,## Technical: Linked lists and recursion (2.5 hrs)
+
+### 1. Singly linked list (SLL)
+- Each node holds **data** and a **next** pointer; `head` points to the first node, last node's next is NULL.
+- Dynamic size; no wasted capacity; **no random access** (reaching the k-th node is O(n)).
+
+| Operation | SLL | Array |
+|---|---|---|
+| Access k-th element | O(n) | O(1) |
+| Insert at beginning | O(1) | O(n) |
+| Insert at end | O(n), or O(1) with a tail pointer | O(1) amortised |
+| Delete given node | O(n) (need previous node) | O(n) |
+| Search | O(n) | O(n), O(log n) if sorted |
+
+**Insert at beginning:** new→next = head; head = new.
+**Delete at end:** walk to the second-last node; set its next to NULL; free the last node.
+**Reverse (iterative):** prev = NULL; while (cur) { next = cur→next; cur→next = prev; prev = cur; cur = next; } head = prev. O(n) time, O(1) space.
+
+### 2. Doubly linked list (DLL)
+- Node: **prev**, data, **next** (two pointers, more memory).
+- Can be traversed both ways; deleting a node when you have its pointer is **O(1)**.
+
+### 3. Circular linked list
+- Last node points back to the first. No NULL at the end.
+- Used for round-robin scheduling and buffers. Deleting the first node also needs the last node's next updated.
+- **Header linked list:** a special header node at the start simplifies insert/delete.
+
+### 4. Useful algorithms
+- **Middle node in one pass:** slow pointer moves 1, fast moves 2.
+- **Cycle detection:** Floyd's tortoise and hare (slow and fast meet if there is a loop).
+- **Merge two sorted lists:** O(m + n).
+- **Polynomial addition:** store (coefficient, exponent) nodes.
+
+### 5. Recursion
+- A function that calls itself. Needs a **base case** (stop) and a **recursive case** that moves towards it. Missing base case → **stack overflow**.
+- Each call pushes an activation record on the stack, so recursion depth = extra space.
+- **Types:** direct, **indirect** (A calls B, B calls A), **tail** (recursive call is the last statement; compilers can turn it into a loop), head, tree recursion (more than one call, e.g. Fibonacci).
+
+| Problem | Recurrence | Time |
+|---|---|---|
+| Factorial | n × fact(n−1) | O(n) time, O(n) space |
+| Fibonacci (naive) | fib(n−1) + fib(n−2) | O(2ⁿ) |
+| Fibonacci (memoised/iterative) | – | O(n) |
+| GCD (Euclid) | gcd(b, a mod b) | O(log min(a, b)) |
+| Tower of Hanoi | 2T(n−1) + 1 | 2ⁿ − 1 moves |
+| Sum of digits | n mod 10 + f(n / 10) | O(number of digits) |
+
+**Recursion vs iteration:** recursion is shorter and natural for trees/divide-and-conquer; iteration uses less memory and has no call overhead.
+
+## GK: Constitution Part 3, Fundamental rights (Articles 16–30) (30 min)
+
+| Art. | Right | Art. | Right |
+|---|---|---|---|
+| 16 | Right to live with dignity (no death penalty) | 24 | Right against untouchability and discrimination |
+| 17 | Right to freedom (expression, assembly without arms, political parties, unions, movement, occupation) | 25 | Right to property |
+| 18 | Right to equality | 26 | Right to freedom of religion |
+| 19 | Right to communication (no prior censorship) | 27 | Right to information |
+| 20 | Rights regarding justice | 28 | Right to privacy |
+| 21 | Rights of victims of crime | 29 | Right against exploitation |
+| 22 | Right against torture | 30 | Right to clean environment |
+| 23 | Right against preventive detention | | |
+
+Part 3 has **31 fundamental rights** (Articles 16–46).
+
+## Reasoning: Analogy (30 min)
+
+- Common relationships: worker–tool (carpenter : saw), worker–workplace, product–raw material, part–whole, function (pen : write), capital–country, unit–quantity (ampere : current), animal–young/home, number relations (square, cube, ×k).
+- Make a sentence for the first pair; apply the same sentence to each option.
+14:T1426,<h2>Technical: Linked lists and recursion (2.5 hrs)</h2>
+<h3>1. Singly linked list (SLL)</h3>
+<ul>
+<li>Each node holds <strong>data</strong> and a <strong>next</strong> pointer; <code>head</code> points to the first node, last node&#39;s next is NULL.</li>
+<li>Dynamic size; no wasted capacity; <strong>no random access</strong> (reaching the k-th node is O(n)).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>SLL</th>
+<th>Array</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Access k-th element</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert at beginning</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insert at end</td>
+<td>O(n), or O(1) with a tail pointer</td>
+<td>O(1) amortised</td>
+</tr>
+<tr>
+<td>Delete given node</td>
+<td>O(n) (need previous node)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>O(n)</td>
+<td>O(n), O(log n) if sorted</td>
+</tr>
+</tbody></table>
+<p><strong>Insert at beginning:</strong> new→next = head; head = new.
+<strong>Delete at end:</strong> walk to the second-last node; set its next to NULL; free the last node.
+<strong>Reverse (iterative):</strong> prev = NULL; while (cur) { next = cur→next; cur→next = prev; prev = cur; cur = next; } head = prev. O(n) time, O(1) space.</p>
+<h3>2. Doubly linked list (DLL)</h3>
+<ul>
+<li>Node: <strong>prev</strong>, data, <strong>next</strong> (two pointers, more memory).</li>
+<li>Can be traversed both ways; deleting a node when you have its pointer is <strong>O(1)</strong>.</li>
+</ul>
+<h3>3. Circular linked list</h3>
+<ul>
+<li>Last node points back to the first. No NULL at the end.</li>
+<li>Used for round-robin scheduling and buffers. Deleting the first node also needs the last node&#39;s next updated.</li>
+<li><strong>Header linked list:</strong> a special header node at the start simplifies insert/delete.</li>
+</ul>
+<h3>4. Useful algorithms</h3>
+<ul>
+<li><strong>Middle node in one pass:</strong> slow pointer moves 1, fast moves 2.</li>
+<li><strong>Cycle detection:</strong> Floyd&#39;s tortoise and hare (slow and fast meet if there is a loop).</li>
+<li><strong>Merge two sorted lists:</strong> O(m + n).</li>
+<li><strong>Polynomial addition:</strong> store (coefficient, exponent) nodes.</li>
+</ul>
+<h3>5. Recursion</h3>
+<ul>
+<li>A function that calls itself. Needs a <strong>base case</strong> (stop) and a <strong>recursive case</strong> that moves towards it. Missing base case → <strong>stack overflow</strong>.</li>
+<li>Each call pushes an activation record on the stack, so recursion depth = extra space.</li>
+<li><strong>Types:</strong> direct, <strong>indirect</strong> (A calls B, B calls A), <strong>tail</strong> (recursive call is the last statement; compilers can turn it into a loop), head, tree recursion (more than one call, e.g. Fibonacci).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recurrence</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Factorial</td>
+<td>n × fact(n−1)</td>
+<td>O(n) time, O(n) space</td>
+</tr>
+<tr>
+<td>Fibonacci (naive)</td>
+<td>fib(n−1) + fib(n−2)</td>
+<td>O(2ⁿ)</td>
+</tr>
+<tr>
+<td>Fibonacci (memoised/iterative)</td>
+<td>–</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>GCD (Euclid)</td>
+<td>gcd(b, a mod b)</td>
+<td>O(log min(a, b))</td>
+</tr>
+<tr>
+<td>Tower of Hanoi</td>
+<td>2T(n−1) + 1</td>
+<td>2ⁿ − 1 moves</td>
+</tr>
+<tr>
+<td>Sum of digits</td>
+<td>n mod 10 + f(n / 10)</td>
+<td>O(number of digits)</td>
+</tr>
+</tbody></table>
+<p><strong>Recursion vs iteration:</strong> recursion is shorter and natural for trees/divide-and-conquer; iteration uses less memory and has no call overhead.</p>
+<h2>GK: Constitution Part 3, Fundamental rights (Articles 16–30) (30 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Art.</th>
+<th>Right</th>
+<th>Art.</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16</td>
+<td>Right to live with dignity (no death penalty)</td>
+<td>24</td>
+<td>Right against untouchability and discrimination</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Right to freedom (expression, assembly without arms, political parties, unions, movement, occupation)</td>
+<td>25</td>
+<td>Right to property</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Right to equality</td>
+<td>26</td>
+<td>Right to freedom of religion</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Right to communication (no prior censorship)</td>
+<td>27</td>
+<td>Right to information</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Rights regarding justice</td>
+<td>28</td>
+<td>Right to privacy</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Rights of victims of crime</td>
+<td>29</td>
+<td>Right against exploitation</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Right against torture</td>
+<td>30</td>
+<td>Right to clean environment</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Right against preventive detention</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Part 3 has <strong>31 fundamental rights</strong> (Articles 16–46).</p>
+<h2>Reasoning: Analogy (30 min)</h2>
+<ul>
+<li>Common relationships: worker–tool (carpenter : saw), worker–workplace, product–raw material, part–whole, function (pen : write), capital–country, unit–quantity (ampere : current), animal–young/home, number relations (square, cube, ×k).</li>
+<li>Make a sentence for the first pair; apply the same sentence to each option.</li>
+</ul>
+7:["$","$L12",null,{"day":3,"entry":{"day":3,"date":"2026-12-11","phase":"Study","topic":"DSA: Linked lists (singly, doubly, circular), recursion","gk":"Constitution Part 3: fundamental rights (Art. 16–30)","reasoning":"Analogy","count":30,"hasNotes":true,"written":true},"data":{"day":3,"date":"2026-12-11","topic":"DSA: Linked lists (singly, doubly, circular), recursion","questions":[{"s":"Technical","q":"Time to access the k-th element in a singly linked list:","o":["O(log n)","O(1)","O(n)","O(n²)"],"a":2,"e":"You must follow next pointers from the head."},{"s":"Technical","q":"Time to insert a node at the beginning of a singly linked list:","o":["O(n log n)","O(n)","O(1)","O(log n)"],"a":2,"e":"Only the head pointer changes."},{"s":"Technical","q":"Number of pointer fields in a node of a doubly linked list:","o":["0","2","1","3"],"a":1,"e":"prev and next."},{"s":"Technical","q":"In a circular singly linked list, the last node's next points to:","o":["Itself","NULL","The first node","The middle node"],"a":2,"e":"That is what makes it circular."},{"s":"Technical","q":"Main advantage of a linked list over an array:","o":["Random access","Less memory per element","Dynamic size and easy insertion/deletion","Better cache use"],"a":2,"e":"No fixed size; insert/delete without shifting elements."},{"s":"Technical","q":"Binary search is inefficient on a linked list because:","o":["There is no random access to the middle","Comparisons are slower","Lists use too much memory","Lists cannot be sorted"],"a":0,"e":"Finding the middle takes O(n)."},{"s":"Technical","q":"Standard algorithm to detect a loop in a linked list:","o":["Prim's","Dijkstra's","Kruskal's","Floyd's tortoise and hare"],"a":3,"e":"Slow and fast pointers meet if a cycle exists."},{"s":"Technical","q":"Deleting a node from a doubly linked list when a pointer to it is given takes:","o":["O(log n)","O(n²)","O(n)","O(1)"],"a":3,"e":"prev and next are both available, so just relink."},{"s":"Technical","q":"Compared with a singly linked list node, a doubly linked list node needs:","o":["Two extra pointers","Less memory","The same memory","One extra pointer"],"a":3,"e":"The extra prev pointer."},{"s":"Technical","q":"Polynomials are commonly represented using:","o":["Linked lists","Hash tables","Queues","Stacks"],"a":0,"e":"Each node stores coefficient and exponent."},{"s":"Technical","q":"Time to reverse a singly linked list iteratively:","o":["O(n²)","O(n)","O(1)","O(log n)"],"a":1,"e":"Each node is visited once; O(1) extra space."},{"s":"Technical","q":"Every correct recursive function must have:","o":["Two recursive calls","A base case","A loop","A global variable"],"a":1,"e":"Without a base case recursion never stops (stack overflow)."},{"s":"Technical","q":"Minimum moves for Tower of Hanoi with 5 disks:","o":["31","63","32","25"],"a":0,"e":"2⁵ − 1 = 31."},{"s":"Technical","q":"Time complexity of naive recursive Fibonacci:","o":["O(n log n)","O(2ⁿ)","O(n²)","O(n)"],"a":1,"e":"Each call makes two calls, recomputing subproblems: exponential."},{"s":"Technical","q":"Tail recursion means:","o":["The recursive call is the last operation","Recursion through another function","The recursive call is the first statement","There are two recursive calls"],"a":0,"e":"Nothing remains to do after the call, so it can become a loop."},{"s":"Technical","q":"Space complexity of recursive factorial(n):","o":["O(1)","O(n)","O(log n)","O(n²)"],"a":1,"e":"n activation records on the stack."},{"s":"Technical","q":"Function A calls B and B calls A. This is:","o":["Direct recursion","Indirect recursion","Nested loop","Tail recursion"],"a":1,"e":"Mutual (indirect) recursion."},{"s":"Technical","q":"f(n) = (n == 0) ? 0 : n % 10 + f(n / 10). What is f(1234)?","o":["1234","24","10","4"],"a":2,"e":"Sum of digits: 1+2+3+4 = 10."},{"s":"Technical","q":"GCD(48, 18) using Euclid's algorithm:","o":["18","3","6","9"],"a":2,"e":"48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0 → 6."},{"s":"Technical","q":"A header linked list is one that:","o":["Has a special node at the start","Is always circular","Stores data only in the header","Has no head pointer"],"a":0,"e":"The header node simplifies insertion and deletion."},{"s":"GK","q":"Right to clean environment is in:","o":["Article 30","Article 27","Article 28","Article 35"],"a":0,"e":"Article 30."},{"s":"GK","q":"Right to information is in:","o":["Article 17","Article 27","Article 28","Article 19"],"a":1,"e":"Article 27."},{"s":"GK","q":"Article 16 guarantees the right to:","o":["Live with dignity","Property","Equality","Religion"],"a":0,"e":"Right to live with dignity; no law may provide for the death penalty."},{"s":"GK","q":"Right against untouchability and discrimination is in:","o":["Article 24","Article 29","Article 22","Article 18"],"a":0,"e":"Article 24."},{"s":"GK","q":"Right to privacy is in:","o":["Article 26","Article 30","Article 28","Article 27"],"a":2,"e":"Article 28."},{"s":"Reasoning","q":"Pen : Write :: Knife : ?","o":["Sharp","Steel","Kitchen","Cut"],"a":3,"e":"Tool : function."},{"s":"Reasoning","q":"Bird : Nest :: Bee : ?","o":["Honey","Flower","Swarm","Hive"],"a":3,"e":"Animal : home."},{"s":"Reasoning","q":"Keyboard : Input :: Printer : ?","o":["Ink","Paper","Storage","Output"],"a":3,"e":"Device : role."},{"s":"Reasoning","q":"8 : 64 :: 5 : ?","o":["125","25","10","40"],"a":1,"e":"Square: 8² = 64, 5² = 25."},{"s":"Reasoning","q":"Kathmandu : Nepal :: Thimphu : ?","o":["Sikkim","Tibet","Myanmar","Bhutan"],"a":3,"e":"Capital : country."}],"notes":"$13","gk":"Constitution Part 3: fundamental rights (Art. 16–30)","reasoning":"Analogy","written":{"q":"Compare arrays and linked lists (any five points). Write algorithms to (a) insert a node at the beginning and (b) delete the last node of a singly linked list. (4 + 3 + 3)","qHtml":"<p>Compare arrays and linked lists (any five points). Write algorithms to (a) insert a node at the beginning and (b) delete the last node of a singly linked list. (4 + 3 + 3)</p>\n","outlineHtml":"<p><strong>Comparison (any five):</strong> memory (contiguous vs scattered), size (fixed vs dynamic), access (O(1) vs O(n)), insertion/deletion (shifting vs relinking), extra memory (none vs pointer per node), cache locality (good vs poor), binary search possible only on arrays.</p>\n<p><strong>(a) Insert at beginning</strong></p>\n<ol>\n<li>Create node NEW; NEW→data = item.</li>\n<li>NEW→next = HEAD.</li>\n<li>HEAD = NEW. (O(1))</li>\n</ol>\n<p><strong>(b) Delete last node</strong></p>\n<ol>\n<li>If HEAD = NULL, print underflow and stop.</li>\n<li>If HEAD→next = NULL, free HEAD; HEAD = NULL; stop.</li>\n<li>PTR = HEAD; while PTR→next→next ≠ NULL, PTR = PTR→next.</li>\n<li>Free PTR→next; PTR→next = NULL. (O(n))</li>\n</ol>\n<p><strong>Marking guide:</strong> comparison 4, each algorithm 3 (with edge cases).</p>\n"},"notesHtml":"$14"}}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+15:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Day 3 | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L15","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

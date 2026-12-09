@@ -1,0 +1,214 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","day","8",""],"i":false,"f":[[["",{"children":["day",{"children":[["day","8","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["day",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["day","8","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:I[5007,["619","static/chunks/619-ba102abea3e3d0e4.js","692","static/chunks/692-93cf66d4501b909b.js","304","static/chunks/app/day/%5Bday%5D/page-df7ba27cd8b9e01e.js"],"default"]
+13:Tf3b,## Technical: Graphs and algorithm design techniques (2.5 hrs)
+
+### 1. Graph basics
+- G = (V, E). Directed or undirected; weighted or unweighted; connected; cycle; DAG (directed acyclic graph).
+- **Sum of degrees = 2E** (undirected). Simple undirected graph: at most **n(n − 1)/2** edges; complete graph Kₙ has exactly that.
+- A tree is a connected acyclic graph with V − 1 edges.
+
+| Representation | Space | Check edge (u, v) | List neighbours |
+|---|---|---|---|
+| Adjacency matrix | O(V²) | O(1) | O(V) |
+| Adjacency list | O(V + E) | O(degree) | O(degree) |
+
+### 2. Traversal
+- **BFS:** queue, level by level; shortest path in an **unweighted** graph. O(V + E).
+- **DFS:** stack/recursion; cycle detection, connected components, **topological sort**. O(V + E).
+- **Topological sort:** only for a **DAG**; order where every edge goes from earlier to later.
+
+### 3. Minimum spanning tree (MST)
+Connected, undirected, weighted graph → tree of **V − 1 edges** with minimum total weight.
+- **Kruskal:** sort edges, add the smallest that does not form a cycle (**union-find**). O(E log E).
+- **Prim:** grow from a start vertex, always adding the cheapest edge leaving the tree. O(E log V) with a heap; O(V²) with a matrix.
+
+### 4. Shortest paths
+| Algorithm | Problem | Negative edges? | Time |
+|---|---|---|---|
+| BFS | single source, unweighted | – | O(V + E) |
+| **Dijkstra** | single source | **No** | O((V + E) log V) with heap |
+| **Bellman-Ford** | single source | Yes; detects negative cycles | **O(VE)** |
+| **Floyd-Warshall** | all pairs | Yes (no negative cycles) | **O(V³)** |
+
+### 5. Algorithm design techniques
+- **Divide and conquer:** split, solve, combine. Merge sort, quick sort, binary search, Strassen.
+- **Greedy:** best local choice each step; works when the problem has the greedy-choice property. Kruskal, Prim, Dijkstra, Huffman, **fractional knapsack** (sort by value/weight), activity selection.
+- **Dynamic programming:** needs **optimal substructure + overlapping subproblems**; store results (memoisation or table). **0/1 knapsack O(nW)**, **LCS O(mn)**, **matrix-chain multiplication O(n³)**, Floyd-Warshall, Fibonacci in O(n).
+- **Backtracking:** build a solution step by step and undo when it fails. **N-Queens**, sum of subsets, graph colouring, Hamiltonian cycle, sudoku.
+- **Branch and bound:** like backtracking with bounds to prune (travelling salesman, 0/1 knapsack).
+- Exhaustive search (brute force) tries everything.
+
+**Greedy fails for 0/1 knapsack:** capacity 50; items (10 kg, Rs 60), (20 kg, Rs 100), (30 kg, Rs 120). Greedy by ratio picks 10 + 20 = Rs 160; the best is 20 + 30 = Rs 220.
+
+## GK: Constitution Schedules 5–9 (distribution of powers) (30 min)
+
+| Schedule | Powers of | Items |
+|---|---|---|
+| 5 | Federation | 35 |
+| 6 | Province | 21 |
+| 7 | Concurrent: federation and province | 25 |
+| 8 | Local level | 22 |
+| 9 | Concurrent: federation, province and local | 15 |
+
+- **Federal examples:** defence and army, central police, central bank and monetary policy, foreign affairs, citizenship and passports, telecommunications, national highways, federal civil service.
+- **Provincial examples:** provincial police, provincial civil service, radio/FM/TV, provincial universities, land management.
+- **Local examples:** town police, cooperatives, local taxes, basic and secondary education, basic health, local roads, vital registration (births, deaths, marriages), local markets.
+- **All three levels (Schedule 9):** cooperatives, education, health, agriculture, services such as electricity and water, disaster management, royalties from natural resources.
+
+## Reasoning: Distance and directions (30 min)
+
+- Draw every move. Right turn = clockwise 90°, left turn = anticlockwise 90°.
+- Shortest distance uses Pythagoras: 3-4-5, 6-8-10, 5-12-13.
+- Morning sun is in the east, so shadows fall west; evening shadows fall east.
+14:T1434,<h2>Technical: Graphs and algorithm design techniques (2.5 hrs)</h2>
+<h3>1. Graph basics</h3>
+<ul>
+<li>G = (V, E). Directed or undirected; weighted or unweighted; connected; cycle; DAG (directed acyclic graph).</li>
+<li><strong>Sum of degrees = 2E</strong> (undirected). Simple undirected graph: at most <strong>n(n − 1)/2</strong> edges; complete graph Kₙ has exactly that.</li>
+<li>A tree is a connected acyclic graph with V − 1 edges.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Space</th>
+<th>Check edge (u, v)</th>
+<th>List neighbours</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Adjacency matrix</td>
+<td>O(V²)</td>
+<td>O(1)</td>
+<td>O(V)</td>
+</tr>
+<tr>
+<td>Adjacency list</td>
+<td>O(V + E)</td>
+<td>O(degree)</td>
+<td>O(degree)</td>
+</tr>
+</tbody></table>
+<h3>2. Traversal</h3>
+<ul>
+<li><strong>BFS:</strong> queue, level by level; shortest path in an <strong>unweighted</strong> graph. O(V + E).</li>
+<li><strong>DFS:</strong> stack/recursion; cycle detection, connected components, <strong>topological sort</strong>. O(V + E).</li>
+<li><strong>Topological sort:</strong> only for a <strong>DAG</strong>; order where every edge goes from earlier to later.</li>
+</ul>
+<h3>3. Minimum spanning tree (MST)</h3>
+<p>Connected, undirected, weighted graph → tree of <strong>V − 1 edges</strong> with minimum total weight.</p>
+<ul>
+<li><strong>Kruskal:</strong> sort edges, add the smallest that does not form a cycle (<strong>union-find</strong>). O(E log E).</li>
+<li><strong>Prim:</strong> grow from a start vertex, always adding the cheapest edge leaving the tree. O(E log V) with a heap; O(V²) with a matrix.</li>
+</ul>
+<h3>4. Shortest paths</h3>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Problem</th>
+<th>Negative edges?</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BFS</td>
+<td>single source, unweighted</td>
+<td>–</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td><strong>Dijkstra</strong></td>
+<td>single source</td>
+<td><strong>No</strong></td>
+<td>O((V + E) log V) with heap</td>
+</tr>
+<tr>
+<td><strong>Bellman-Ford</strong></td>
+<td>single source</td>
+<td>Yes; detects negative cycles</td>
+<td><strong>O(VE)</strong></td>
+</tr>
+<tr>
+<td><strong>Floyd-Warshall</strong></td>
+<td>all pairs</td>
+<td>Yes (no negative cycles)</td>
+<td><strong>O(V³)</strong></td>
+</tr>
+</tbody></table>
+<h3>5. Algorithm design techniques</h3>
+<ul>
+<li><strong>Divide and conquer:</strong> split, solve, combine. Merge sort, quick sort, binary search, Strassen.</li>
+<li><strong>Greedy:</strong> best local choice each step; works when the problem has the greedy-choice property. Kruskal, Prim, Dijkstra, Huffman, <strong>fractional knapsack</strong> (sort by value/weight), activity selection.</li>
+<li><strong>Dynamic programming:</strong> needs <strong>optimal substructure + overlapping subproblems</strong>; store results (memoisation or table). <strong>0/1 knapsack O(nW)</strong>, <strong>LCS O(mn)</strong>, <strong>matrix-chain multiplication O(n³)</strong>, Floyd-Warshall, Fibonacci in O(n).</li>
+<li><strong>Backtracking:</strong> build a solution step by step and undo when it fails. <strong>N-Queens</strong>, sum of subsets, graph colouring, Hamiltonian cycle, sudoku.</li>
+<li><strong>Branch and bound:</strong> like backtracking with bounds to prune (travelling salesman, 0/1 knapsack).</li>
+<li>Exhaustive search (brute force) tries everything.</li>
+</ul>
+<p><strong>Greedy fails for 0/1 knapsack:</strong> capacity 50; items (10 kg, Rs 60), (20 kg, Rs 100), (30 kg, Rs 120). Greedy by ratio picks 10 + 20 = Rs 160; the best is 20 + 30 = Rs 220.</p>
+<h2>GK: Constitution Schedules 5–9 (distribution of powers) (30 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Powers of</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>Federation</td>
+<td>35</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Province</td>
+<td>21</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Concurrent: federation and province</td>
+<td>25</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Local level</td>
+<td>22</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Concurrent: federation, province and local</td>
+<td>15</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Federal examples:</strong> defence and army, central police, central bank and monetary policy, foreign affairs, citizenship and passports, telecommunications, national highways, federal civil service.</li>
+<li><strong>Provincial examples:</strong> provincial police, provincial civil service, radio/FM/TV, provincial universities, land management.</li>
+<li><strong>Local examples:</strong> town police, cooperatives, local taxes, basic and secondary education, basic health, local roads, vital registration (births, deaths, marriages), local markets.</li>
+<li><strong>All three levels (Schedule 9):</strong> cooperatives, education, health, agriculture, services such as electricity and water, disaster management, royalties from natural resources.</li>
+</ul>
+<h2>Reasoning: Distance and directions (30 min)</h2>
+<ul>
+<li>Draw every move. Right turn = clockwise 90°, left turn = anticlockwise 90°.</li>
+<li>Shortest distance uses Pythagoras: 3-4-5, 6-8-10, 5-12-13.</li>
+<li>Morning sun is in the east, so shadows fall west; evening shadows fall east.</li>
+</ul>
+7:["$","$L12",null,{"day":8,"entry":{"day":8,"date":"2026-12-16","phase":"Study","topic":"DSA: Graphs (BFS, DFS, MST, Dijkstra, Floyd), greedy, dynamic programming, backtracking","gk":"Constitution Schedules 5–9 (power lists)","reasoning":"Distance and directions","count":30,"hasNotes":true,"written":true},"data":{"day":8,"date":"2026-12-16","topic":"DSA: Graphs (BFS, DFS, MST, Dijkstra, Floyd), greedy, dynamic programming, backtracking","questions":[{"s":"Technical","q":"Sum of degrees of all vertices in an undirected graph with E edges:","o":["2E","E²","E/2","E"],"a":0,"e":"Each edge adds 1 to two vertices."},{"s":"Technical","q":"Breadth-first search uses a:","o":["Hash table","Priority queue","Queue","Stack"],"a":2,"e":"FIFO gives level order."},{"s":"Technical","q":"Time of BFS or DFS using an adjacency list:","o":["O(V + E)","O(E)","O(V²)","O(V)"],"a":0,"e":"Each vertex and edge is processed once."},{"s":"Technical","q":"Maximum edges in a simple undirected graph with n vertices:","o":["n²","n − 1","n","n(n − 1)/2"],"a":3,"e":"Every pair of vertices joined once."},{"s":"Technical","q":"Topological sorting is possible only for a:","o":["Complete graph","Directed acyclic graph","Undirected tree","Weighted cyclic graph"],"a":1,"e":"A cycle makes an order impossible."},{"s":"Technical","q":"Dijkstra's algorithm can fail when the graph has:","o":["Cycles","Negative edge weights","Undirected edges","More than 100 vertices"],"a":1,"e":"It assumes a settled vertex will not get a shorter path later."},{"s":"Technical","q":"Time complexity of Bellman-Ford:","o":["O(V³)","O(VE)","O(E log V)","O(V + E)"],"a":1,"e":"V − 1 rounds of relaxing all E edges."},{"s":"Technical","q":"Time complexity of Floyd-Warshall:","o":["O(V²)","O(V³)","O(E log V)","O(VE)"],"a":1,"e":"Three nested loops over vertices."},{"s":"Technical","q":"Kruskal's algorithm uses which data structure to detect cycles?","o":["Stack","Union-find (disjoint set)","Queue","Heap only"],"a":1,"e":"Union-find checks if two ends are already connected."},{"s":"Technical","q":"An MST of a connected graph with V vertices has how many edges?","o":["V","V − 1","V + 1","E − V"],"a":1,"e":"It is a spanning tree."},{"s":"Technical","q":"Prim's algorithm is an example of:","o":["Greedy method","Dynamic programming","Backtracking","Divide and conquer"],"a":0,"e":"Always picks the cheapest edge leaving the tree."},{"s":"Technical","q":"The 0/1 knapsack problem is solved optimally by:","o":["Greedy by value/weight","Binary search","Dynamic programming","BFS"],"a":2,"e":"Greedy can miss the optimum when items cannot be split."},{"s":"Technical","q":"Fractional knapsack is solved optimally by:","o":["Backtracking","DFS","Floyd-Warshall","Greedy by value/weight ratio"],"a":3,"e":"Items can be split, so greedy by ratio is optimal."},{"s":"Technical","q":"Length of the LCS of ABCBDAB and BDCABA:","o":["5","6","3","4"],"a":3,"e":"One LCS is BCBA (length 4)."},{"s":"Technical","q":"Dynamic programming requires:","o":["Optimal substructure and overlapping subproblems","A graph","Greedy-choice property only","A sorted input"],"a":0,"e":"Both properties together."},{"s":"Technical","q":"The N-Queens problem is typically solved by:","o":["Sorting","Greedy method","Hashing","Backtracking"],"a":3,"e":"Place queens row by row and undo on conflict."},{"s":"Technical","q":"Time of the matrix-chain multiplication DP algorithm:","o":["O(n³)","O(n log n)","O(2ⁿ)","O(n²)"],"a":0,"e":"O(n²) subproblems × O(n) choices."},{"s":"Technical","q":"Which algorithm uses divide and conquer?","o":["Dijkstra","Kruskal","Prim","Merge sort"],"a":3,"e":"Split, sort halves, merge."},{"s":"Technical","q":"Space needed by an adjacency matrix:","o":["O(V)","O(V + E)","O(E)","O(V²)"],"a":3,"e":"V × V entries."},{"s":"Technical","q":"Number of edges in the complete graph K₅:","o":["5","25","10","20"],"a":2,"e":"5 × 4 / 2 = 10."},{"s":"GK","q":"Which schedule lists federal powers?","o":["Schedule 5","Schedule 7","Schedule 8","Schedule 6"],"a":0,"e":"Schedule 5 (35 items)."},{"s":"GK","q":"Which schedule lists local-level powers?","o":["Schedule 7","Schedule 8","Schedule 6","Schedule 9"],"a":1,"e":"Schedule 8 (22 items)."},{"s":"GK","q":"Concurrent powers of the federation, provinces and local levels are in:","o":["Schedule 8","Schedule 9","Schedule 7","Schedule 6"],"a":1,"e":"Schedule 9 (15 items)."},{"s":"GK","q":"Central bank and monetary policy fall under:","o":["Schedule 9","Provincial powers","Local powers","Federal powers"],"a":3,"e":"Schedule 5."},{"s":"GK","q":"Number of items in Schedule 8 (local level powers):","o":["22","21","25","15"],"a":0,"e":"22 items."},{"s":"Reasoning","q":"Walk 5 km north, turn right and walk 3 km, turn right again and walk 5 km. Where are you from the start?","o":["5 km south","8 km north","3 km east","3 km west"],"a":2,"e":"North then south cancel; 3 km east remains."},{"s":"Reasoning","q":"Facing north, you turn 90° clockwise twice, then 90° anticlockwise once. You face:","o":["North","West","East","South"],"a":2,"e":"N → E → S, then back to E."},{"s":"Reasoning","q":"Walk 3 km east, then 4 km north. Shortest distance from the start:","o":["7 km","1 km","5 km","6 km"],"a":2,"e":"√(3² + 4²) = 5."},{"s":"Reasoning","q":"In the morning, your shadow falls towards the:","o":["South","North","West","East"],"a":2,"e":"The sun is in the east."},{"s":"Reasoning","q":"A is north of B, and C is east of B. Where is A relative to C?","o":["North-west","South-west","North-east","South-east"],"a":0,"e":"A is up and to the left of C."}],"notes":"$13","gk":"Constitution Schedules 5–9 (power lists)","reasoning":"Distance and directions","written":{"q":"Graph G has vertices A, B, C, D, E and weighted edges A–B 2, A–C 3, B–C 1, B–D 4, C–D 5, C–E 6, D–E 7. Find the minimum spanning tree using (a) Kruskal's algorithm and (b) Prim's algorithm starting from A, showing each step. Compare the two algorithms. (4 + 4 + 2)","qHtml":"<p>Graph G has vertices A, B, C, D, E and weighted edges A–B 2, A–C 3, B–C 1, B–D 4, C–D 5, C–E 6, D–E 7. Find the minimum spanning tree using (a) Kruskal&#39;s algorithm and (b) Prim&#39;s algorithm starting from A, showing each step. Compare the two algorithms. (4 + 4 + 2)</p>\n","outlineHtml":"<p><strong>(a) Kruskal:</strong> sort edges: BC 1, AB 2, AC 3, BD 4, CD 5, CE 6, DE 7.</p>\n<ol>\n<li>Take BC (1). 2. Take AB (2). 3. Skip AC (3): cycle A–B–C. 4. Take BD (4). 5. Skip CD (5): cycle. 6. Take CE (6). Four edges = V − 1, stop.</li>\n</ol>\n<p><strong>(b) Prim from A:</strong> tree {A} → cheapest edge AB (2) → {A, B} → BC (1) → {A, B, C} → BD (4) → {A, B, C, D} → CE (6) → done.</p>\n<p><strong>MST edges:</strong> AB, BC, BD, CE. <strong>Total weight = 13</strong> (both methods).</p>\n<p><strong>Comparison:</strong> Kruskal is edge-based, needs sorting and union-find, O(E log E), good for sparse graphs; Prim is vertex-based, grows one tree, O(E log V) with a heap or O(V²) with a matrix, good for dense graphs.</p>\n<p><strong>Marking guide:</strong> each algorithm 4 (steps shown), comparison 2.</p>\n"},"notesHtml":"$14"}}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+15:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Day 8 | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L15","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

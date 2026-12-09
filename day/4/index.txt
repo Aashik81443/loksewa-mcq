@@ -1,0 +1,126 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","day","4",""],"i":false,"f":[[["",{"children":["day",{"children":[["day","4","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["day",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["day","4","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:I[5007,["619","static/chunks/619-ba102abea3e3d0e4.js","692","static/chunks/692-93cf66d4501b909b.js","304","static/chunks/app/day/%5Bday%5D/page-df7ba27cd8b9e01e.js"],"default"]
+13:T810,## Saturday: Weekly test and revision
+
+Today has no new topic. Take the **50-question weekly test** in the Questions file under exam conditions: **45 minutes, no calculator, no notes**. Then check the answer key, and write every mistake in your error log with the reason (did not know / careless / misread).
+
+**Scoring:** +1 for correct, −0.2 for wrong, 0 for blank. Target this week: **35+ out of 50**.
+
+## One-page revision: Week 1 technical
+
+**Complexity**
+- Growth: 1 < log n < √n < n < n log n < n² < n³ < 2ⁿ < n!
+- Master theorem: compare f(n) with n^(log_b a): smaller → n^(log_b a); equal → × log n; larger → f(n).
+- T(n)=T(n/2)+1 → log n · 2T(n/2)+n → n log n · T(n−1)+n → n² · 2T(n−1)+1 → 2ⁿ
+- `i *= 2` or `i /= 2` loops → log n; `i*i < n` → √n
+
+**Arrays, stacks, queues**
+- Row-major: Base + w[(i−LB₁)N + (j−LB₂)]; column-major: Base + w[(j−LB₂)M + (i−LB₁)]
+- Precedence ^ > \* / > + −; ^ is right-associative
+- Circular queue full: (rear+1) mod N = front; holds N−1 items
+- Priority queue → heap, O(log n) insert and delete
+
+**Linked lists and recursion**
+- SLL: insert at head O(1), access O(n); DLL: delete given node O(1)
+- Floyd's algorithm for cycles; slow/fast pointers for the middle
+- Hanoi: 2ⁿ − 1 moves; naive Fibonacci O(2ⁿ); missing base case → stack overflow
+
+## Current affairs: weekly review (30 min)
+
+Read one week of news (Kantipur / The Kathmandu Post) and note 5 items. Keep these core facts fresh:
+
+| Topic | Fact |
+|---|---|
+| Prime Minister | Balendra (Balen) Shah, RSP, sworn in 27 March 2026 (40th PM) |
+| President | Ram Chandra Paudel |
+| Election | 5 March 2026; RSP won 182 of 275 House seats |
+| Interim PM before election | Sushila Karki (from 12 Sept 2025) |
+| Budget 2083/84 | Rs 2,124.34 billion; Finance Minister Dr Swarnim Wagle; growth target 7% |
+| LDC graduation | Extended to 24 November 2029 |
+| National AI Policy | 2082 BS (approved August 2025) |
+| Federal Civil Service Bill 2083 | Registered 1 October 2026; proposes a Nepal IT Service |
+14:Ta47,<h2>Saturday: Weekly test and revision</h2>
+<p>Today has no new topic. Take the <strong>50-question weekly test</strong> in the Questions file under exam conditions: <strong>45 minutes, no calculator, no notes</strong>. Then check the answer key, and write every mistake in your error log with the reason (did not know / careless / misread).</p>
+<p><strong>Scoring:</strong> +1 for correct, −0.2 for wrong, 0 for blank. Target this week: <strong>35+ out of 50</strong>.</p>
+<h2>One-page revision: Week 1 technical</h2>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Growth: 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</li>
+<li>Master theorem: compare f(n) with n^(log_b a): smaller → n^(log_b a); equal → × log n; larger → f(n).</li>
+<li>T(n)=T(n/2)+1 → log n · 2T(n/2)+n → n log n · T(n−1)+n → n² · 2T(n−1)+1 → 2ⁿ</li>
+<li><code>i *= 2</code> or <code>i /= 2</code> loops → log n; <code>i*i &lt; n</code> → √n</li>
+</ul>
+<p><strong>Arrays, stacks, queues</strong></p>
+<ul>
+<li>Row-major: Base + w[(i−LB₁)N + (j−LB₂)]; column-major: Base + w[(j−LB₂)M + (i−LB₁)]</li>
+<li>Precedence ^ &gt; * / &gt; + −; ^ is right-associative</li>
+<li>Circular queue full: (rear+1) mod N = front; holds N−1 items</li>
+<li>Priority queue → heap, O(log n) insert and delete</li>
+</ul>
+<p><strong>Linked lists and recursion</strong></p>
+<ul>
+<li>SLL: insert at head O(1), access O(n); DLL: delete given node O(1)</li>
+<li>Floyd&#39;s algorithm for cycles; slow/fast pointers for the middle</li>
+<li>Hanoi: 2ⁿ − 1 moves; naive Fibonacci O(2ⁿ); missing base case → stack overflow</li>
+</ul>
+<h2>Current affairs: weekly review (30 min)</h2>
+<p>Read one week of news (Kantipur / The Kathmandu Post) and note 5 items. Keep these core facts fresh:</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Fact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prime Minister</td>
+<td>Balendra (Balen) Shah, RSP, sworn in 27 March 2026 (40th PM)</td>
+</tr>
+<tr>
+<td>President</td>
+<td>Ram Chandra Paudel</td>
+</tr>
+<tr>
+<td>Election</td>
+<td>5 March 2026; RSP won 182 of 275 House seats</td>
+</tr>
+<tr>
+<td>Interim PM before election</td>
+<td>Sushila Karki (from 12 Sept 2025)</td>
+</tr>
+<tr>
+<td>Budget 2083/84</td>
+<td>Rs 2,124.34 billion; Finance Minister Dr Swarnim Wagle; growth target 7%</td>
+</tr>
+<tr>
+<td>LDC graduation</td>
+<td>Extended to 24 November 2029</td>
+</tr>
+<tr>
+<td>National AI Policy</td>
+<td>2082 BS (approved August 2025)</td>
+</tr>
+<tr>
+<td>Federal Civil Service Bill 2083</td>
+<td>Registered 1 October 2026; proposes a Nepal IT Service</td>
+</tr>
+</tbody></table>
+7:["$","$L12",null,{"day":4,"entry":{"day":4,"date":"2026-12-12","phase":"Study","topic":"Weekly test: 50 MCQs on this week's topics, then revise notes","gk":"Current affairs: weekly news review","reasoning":"25 mixed reasoning questions (timed 15 min)","count":50,"hasNotes":true,"written":false},"data":{"day":4,"date":"2026-12-12","topic":"Weekly test: 50 MCQs on this week's topics, then revise notes","questions":[{"s":"Technical","q":"Solve T(n) = 3T(n/3) + n.","o":["Θ(n)","Θ(n log n)","Θ(n²)","Θ(log n)"],"a":1,"e":"n^(log₃3) = n = f(n): case 2 → Θ(n log n)."},{"s":"Technical","q":"Solve T(n) = 9T(n/3) + n.","o":["Θ(n³)","Θ(n²)","Θ(n)","Θ(n log n)"],"a":1,"e":"n^(log₃9) = n² > n: case 1 → Θ(n²)."},{"s":"Technical","q":"Solve T(n) = T(2n/3) + 1.","o":["Θ(n log n)","Θ(n)","Θ(1)","Θ(log n)"],"a":3,"e":"a = 1, b = 3/2, n⁰ = 1 = f(n): case 2 → Θ(log n)."},{"s":"Technical","q":"Complexity of: for(i = n; i > 0; i = i / 2) x++;","o":["O(n log n)","O(log n)","O(1)","O(n)"],"a":1,"e":"i halves each time."},{"s":"Technical","q":"Complexity of: for(i = 0; i * i < n; i++) x++;","o":["O(√n)","O(n²)","O(n)","O(log n)"],"a":0,"e":"Loop stops when i reaches √n."},{"s":"Technical","q":"Which function is NOT O(n²)?","o":["n log n","100n","n³/1000","n² + n"],"a":2,"e":"n³/1000 grows faster than any c·n² for large n."},{"s":"Technical","q":"Θ(1) means the running time is:","o":["Undefined","Logarithmic","Linear","Constant"],"a":3,"e":"Independent of input size."},{"s":"Technical","q":"Maximum comparisons for binary search on 64 sorted elements:","o":["64","8","7","6"],"a":2,"e":"⌊log₂ 64⌋ + 1 = 7."},{"s":"Technical","q":"Postfix of (A + B) * C − D / E:","o":["AB+C*DE/−","AB+CDE/−*","ABC*+DE/−","AB+C*D−E/"],"a":0,"e":"(AB+)C* then DE/ then −."},{"s":"Technical","q":"Value of prefix expression + * 2 3 4:","o":["14","20","24","10"],"a":3,"e":"* 2 3 = 6, + 6 4 = 10."},{"s":"Technical","q":"Value of postfix 5 6 2 + * 12 4 / −:","o":["34","37","43","40"],"a":1,"e":"6+2=8, 5×8=40, 12/4=3, 40−3=37."},{"s":"Technical","q":"A circular queue of size 5 that keeps one slot empty can hold at most:","o":["4","3","6","5"],"a":0,"e":"N − 1 = 4 elements."},{"s":"Technical","q":"In a queue, deletion happens at the:","o":["Front","Rear","Middle","Any end"],"a":0,"e":"Dequeue from the front."},{"s":"Technical","q":"int A[5][5], base 2000, 4 bytes, row-major, indices from 0. Address of A[2][3]:","o":["2013","2052","2060","2048"],"a":1,"e":"2000 + 4 × (2×5 + 3) = 2052."},{"s":"Technical","q":"Which data structure is used to convert recursion to iteration?","o":["Queue","Heap","Stack","Graph"],"a":2,"e":"An explicit stack replaces the call stack."},{"s":"Technical","q":"Push 1, push 2, push 3, pop, push 4, pop, pop. Popped order:","o":["2, 3, 4","3, 4, 2","3, 2, 4","4, 3, 2"],"a":1,"e":"Pop 3; push 4; pop 4; pop 2."},{"s":"Technical","q":"Input 1, 2, 3 (in order) through a stack. Which output is impossible?","o":["1, 2, 3","3, 1, 2","2, 3, 1","3, 2, 1"],"a":1,"e":"After 3 is popped, 2 is above 1, so 1 cannot come before 2."},{"s":"Technical","q":"Deleting the highest-priority item from an unsorted-array priority queue takes:","o":["O(n log n)","O(1)","O(log n)","O(n)"],"a":3,"e":"You must scan to find it."},{"s":"Technical","q":"An input-restricted deque allows insertion at:","o":["No end","One end only","Both ends","The middle"],"a":1,"e":"Deletion is allowed at both ends."},{"s":"Technical","q":"A list where each node stores addresses of both previous and next nodes is:","o":["Skip list","Doubly linked","Circular singly linked","Singly linked"],"a":1,"e":"Doubly linked list."},{"s":"Technical","q":"Inserting at the end of a singly linked list that keeps a tail pointer takes:","o":["O(1)","O(log n)","O(n²)","O(n)"],"a":0,"e":"tail→next = new; tail = new."},{"s":"Technical","q":"Finding the middle of a linked list in one pass uses:","o":["Two pointers (slow and fast)","Recursion only","A stack","Binary search"],"a":0,"e":"Fast moves 2, slow moves 1; slow ends at the middle."},{"s":"Technical","q":"Merging two sorted linked lists of lengths m and n takes:","o":["O(log(m + n))","O(1)","O(m × n)","O(m + n)"],"a":3,"e":"Each node is handled once."},{"s":"Technical","q":"Which application uses a circular linked list?","o":["Hashing","Binary search","Round-robin scheduling","Expression evaluation"],"a":2,"e":"Processes are visited in a cycle."},{"s":"Technical","q":"A recursive function with no base case causes:","o":["Stack overflow","Infinite loop with no memory use","Wrong output only","Compile error"],"a":0,"e":"Calls keep pushing frames until the stack runs out."},{"s":"Technical","q":"f(n) = (n <= 1) ? 1 : f(n−1) + f(n−2). Value of f(5):","o":["5","3","8","13"],"a":2,"e":"f: 1, 1, 2, 3, 5, 8 for n = 0..5."},{"s":"Technical","q":"Minimum moves for Tower of Hanoi with 6 disks:","o":["36","32","64","63"],"a":3,"e":"2⁶ − 1 = 63."},{"s":"Technical","q":"An XOR linked list mainly saves:","o":["Cache misses","Code size","Memory","Time"],"a":2,"e":"One field stores prev XOR next instead of two pointers."},{"s":"Technical","q":"Deleting the first node of a circular singly linked list also requires updating:","o":["The middle node","Every node","Nothing else","The last node's next pointer"],"a":3,"e":"The last node must point to the new first node."},{"s":"Technical","q":"A sparse matrix is stored efficiently using:","o":["A full 2-D array","A stack","Triplet (row, column, value) form","A queue"],"a":2,"e":"Only non-zero entries are stored."},{"s":"GK","q":"Which article declares Nepal a secular state?","o":["Article 3","Article 4","Article 2","Article 9"],"a":1,"e":"Article 4 describes the State of Nepal."},{"s":"GK","q":"Citizenship by descent, birth and naturalisation is covered in:","o":["Article 11","Article 14","Article 10","Article 12"],"a":0,"e":"Article 11."},{"s":"GK","q":"Right to communication is in:","o":["Article 28","Article 27","Article 17","Article 19"],"a":3,"e":"Article 19."},{"s":"GK","q":"Right to property is in:","o":["Article 24","Article 26","Article 29","Article 25"],"a":3,"e":"Article 25."},{"s":"GK","q":"Right against preventive detention is in:","o":["Article 23","Article 22","Article 20","Article 24"],"a":0,"e":"Article 23."},{"s":"GK","q":"Who became Prime Minister of Nepal on 27 March 2026?","o":["Rabi Lamichhane","KP Sharma Oli","Sushila Karki","Balendra Shah"],"a":3,"e":"Balendra Shah of the RSP, the 40th PM."},{"s":"GK","q":"Size of Nepal's budget for FY 2083/84:","o":["Rs 1,964.1 billion","Rs 2,124.34 billion","Rs 1,860.3 billion","Rs 2,500 billion"],"a":1,"e":"Presented on Jestha 15, 2083."},{"s":"GK","q":"Which party won 182 seats in the March 2026 House election?","o":["Nepali Congress","CPN (UML)","CPN (Maoist Centre)","Rastriya Swatantra Party"],"a":3,"e":"RSP won 182 of 275 seats."},{"s":"GK","q":"Nepal's LDC graduation date was extended to:","o":["2030","24 November 2029","24 November 2026","24 November 2027"],"a":1,"e":"The UN General Assembly gave a three-year extension."},{"s":"GK","q":"Who presented the budget for FY 2083/84?","o":["Prakash Sharan Mahat","Dr Swarnim Wagle","Bishnu Paudel","Barshaman Pun"],"a":1,"e":"Finance Minister Dr Swarnim Wagle."},{"s":"Reasoning","q":"Word closest in meaning to CANDID:","o":["Frank","Careful","Clever","Secretive"],"a":0,"e":"Candid = open and honest."},{"s":"Reasoning","q":"Word opposite in meaning to EXPAND:","o":["Contract","Spread","Extend","Grow"],"a":0,"e":"Expand ↔ contract."},{"s":"Reasoning","q":"1, 4, 9, 16, 25, ?","o":["36","30","35","49"],"a":0,"e":"Squares: 6² = 36."},{"s":"Reasoning","q":"B, E, H, K, ?","o":["M","O","N","L"],"a":2,"e":"+3 each time: K(11) + 3 = 14 = N."},{"s":"Reasoning","q":"Byte : Bit :: Kilometre : ?","o":["Metre","Road","Mile","Distance"],"a":0,"e":"Larger unit : smaller unit it is made of."},{"s":"Reasoning","q":"Find the odd one out.","o":["Linux","Android","Oracle","Windows"],"a":2,"e":"The first three are operating systems."},{"s":"Reasoning","q":"If CODE is written XLWV (reverse alphabet), how is BEST written?","o":["YVGH","XVHG","YWHG","YVHG"],"a":3,"e":"B↔Y, E↔V, S↔H, T↔G."},{"s":"Reasoning","q":"Sita is 9th from the left and Gita 14th from the right. After swapping places, Sita is 15th from the left. How many people are in the row?","o":["29","27","28","30"],"a":2,"e":"Sita's new place is Gita's old one: 15 + 14 − 1 = 28."},{"s":"Reasoning","q":"Facing south, you turn left, then left again. You now face:","o":["South","East","North","West"],"a":2,"e":"South → left = east → left = north."},{"s":"Reasoning","q":"Find the odd one out: 2, 3, 5, 7, 9, 11","o":["11","2","9","3"],"a":2,"e":"9 is not prime."}],"notes":"$13","gk":"Current affairs: weekly news review","reasoning":"25 mixed reasoning questions (timed 15 min)","notesHtml":"$14","written":null}}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+15:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Day 4 | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L15","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

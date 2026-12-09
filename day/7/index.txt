@@ -1,0 +1,305 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","day","7",""],"i":false,"f":[[["",{"children":["day",{"children":[["day","7","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["day",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["day","7","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:I[5007,["619","static/chunks/619-ba102abea3e3d0e4.js","692","static/chunks/692-93cf66d4501b909b.js","304","static/chunks/app/day/%5Bday%5D/page-df7ba27cd8b9e01e.js"],"default"]
+13:Tde5,## Technical: Sorting, searching and hashing (2.5 hrs)
+
+### 1. Sorting comparison (memorise this table)
+
+| Algorithm | Best | Average | Worst | Extra space | Stable | In-place |
+|---|---|---|---|---|---|---|
+| Bubble (with swap flag) | O(n) | O(n²) | O(n²) | O(1) | Yes | Yes |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | No | Yes |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | Yes | Yes |
+| Shell | ~O(n log n) | depends on gaps | O(n²) | O(1) | No | Yes |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes | No |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) stack | No | Yes |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) | No | Yes |
+| Counting | O(n + k) | O(n + k) | O(n + k) | O(k) | Yes | No |
+| Radix | O(d(n + k)) | O(d(n + k)) | O(d(n + k)) | O(n + k) | Yes | No |
+| Bucket | O(n + k) | O(n + k) | O(n²) | O(n) | Yes | No |
+
+- Comparison-based sorting needs **Ω(n log n)** comparisons in the worst case.
+- Selection sort does at most **n − 1 swaps** (useful when writes are costly).
+- Insertion sort is best for **small or nearly sorted** data.
+- Quick sort: pick a pivot, partition (smaller left, larger right), recurse. Worst case with sorted input and first/last pivot; randomised pivot avoids it.
+- Merge sort: split in half, sort each, merge. Good for linked lists and external sorting.
+- Radix sort uses a **stable** sort (counting sort) on each digit.
+
+### 2. Searching
+| Method | Requirement | Time |
+|---|---|---|
+| Linear | none | O(n) |
+| Binary | sorted array | O(log n); at most ⌊log₂ n⌋ + 1 comparisons |
+| Interpolation | sorted, uniformly distributed | O(log log n) average, O(n) worst |
+| Hashing | hash table | O(1) average |
+
+### 3. Hashing
+- **Hash functions:** division h(k) = k mod m (choose m prime), multiplication, mid-square, folding.
+- **Load factor α = n / m** (keys / table size). Rehash (double the table) when α gets high.
+- **Collision resolution:**
+    - **Separate chaining:** each slot holds a linked list.
+    - **Open addressing:** linear probing (h + i) mod m → **primary clustering**; quadratic probing (h + i²) mod m → secondary clustering; **double hashing** (h₁ + i·h₂) mod m → least clustering.
+- Average search with a good hash function: **O(1)**; worst case O(n).
+
+## GK: Constitution Part 5 and Schedules 1–4 (30 min)
+
+- **Art. 56:** Main structure of the State has **three levels: federation, province, local**. Local level: rural municipalities, municipalities and district assemblies.
+- **Art. 57:** Distribution of state power (detailed in Schedules 5–9).
+- **Art. 58:** **Residual powers** belong to the **federation**.
+- **Art. 59:** Financial powers. **Art. 60:** Distribution of revenue sources.
+- **Schedule 1:** national flag (method of drawing). **Schedule 2:** national anthem. **Schedule 3:** coat of arms. **Schedule 4:** provinces and their districts.
+
+| Province | Capital | Districts |
+|---|---|---|
+| Koshi | Biratnagar | 14 |
+| Madhesh | Janakpur | 8 |
+| Bagmati | Hetauda | 13 |
+| Gandaki | Pokhara | 11 |
+| Lumbini | Deukhuri (Dang) | 12 |
+| Karnali | Birendranagar | 10 |
+| Sudurpashchim | Godawari (Kailali) | 9 |
+| **Total** | | **77** |
+
+Local levels: **753** (6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities, 460 rural municipalities).
+
+## Reasoning: Order and ranking (30 min)
+
+- Total = position from left + position from right − 1.
+- Position from bottom = total − position from top + 1.
+- For comparisons (A > B, C < B…), write a single line from tallest to shortest as you read.
+14:T149e,<h2>Technical: Sorting, searching and hashing (2.5 hrs)</h2>
+<h3>1. Sorting comparison (memorise this table)</h3>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Extra space</th>
+<th>Stable</th>
+<th>In-place</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bubble (with swap flag)</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>~O(n log n)</td>
+<td>depends on gaps</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Quick</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n²)</td>
+<td>O(log n) stack</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(1)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Counting</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(k)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Radix</td>
+<td>O(d(n + k))</td>
+<td>O(d(n + k))</td>
+<td>O(d(n + k))</td>
+<td>O(n + k)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Bucket</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(n²)</td>
+<td>O(n)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Comparison-based sorting needs <strong>Ω(n log n)</strong> comparisons in the worst case.</li>
+<li>Selection sort does at most <strong>n − 1 swaps</strong> (useful when writes are costly).</li>
+<li>Insertion sort is best for <strong>small or nearly sorted</strong> data.</li>
+<li>Quick sort: pick a pivot, partition (smaller left, larger right), recurse. Worst case with sorted input and first/last pivot; randomised pivot avoids it.</li>
+<li>Merge sort: split in half, sort each, merge. Good for linked lists and external sorting.</li>
+<li>Radix sort uses a <strong>stable</strong> sort (counting sort) on each digit.</li>
+</ul>
+<h3>2. Searching</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Requirement</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linear</td>
+<td>none</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Binary</td>
+<td>sorted array</td>
+<td>O(log n); at most ⌊log₂ n⌋ + 1 comparisons</td>
+</tr>
+<tr>
+<td>Interpolation</td>
+<td>sorted, uniformly distributed</td>
+<td>O(log log n) average, O(n) worst</td>
+</tr>
+<tr>
+<td>Hashing</td>
+<td>hash table</td>
+<td>O(1) average</td>
+</tr>
+</tbody></table>
+<h3>3. Hashing</h3>
+<ul>
+<li><strong>Hash functions:</strong> division h(k) = k mod m (choose m prime), multiplication, mid-square, folding.</li>
+<li><strong>Load factor α = n / m</strong> (keys / table size). Rehash (double the table) when α gets high.</li>
+<li><strong>Collision resolution:</strong><ul>
+<li><strong>Separate chaining:</strong> each slot holds a linked list.</li>
+<li><strong>Open addressing:</strong> linear probing (h + i) mod m → <strong>primary clustering</strong>; quadratic probing (h + i²) mod m → secondary clustering; <strong>double hashing</strong> (h₁ + i·h₂) mod m → least clustering.</li>
+</ul>
+</li>
+<li>Average search with a good hash function: <strong>O(1)</strong>; worst case O(n).</li>
+</ul>
+<h2>GK: Constitution Part 5 and Schedules 1–4 (30 min)</h2>
+<ul>
+<li><strong>Art. 56:</strong> Main structure of the State has <strong>three levels: federation, province, local</strong>. Local level: rural municipalities, municipalities and district assemblies.</li>
+<li><strong>Art. 57:</strong> Distribution of state power (detailed in Schedules 5–9).</li>
+<li><strong>Art. 58:</strong> <strong>Residual powers</strong> belong to the <strong>federation</strong>.</li>
+<li><strong>Art. 59:</strong> Financial powers. <strong>Art. 60:</strong> Distribution of revenue sources.</li>
+<li><strong>Schedule 1:</strong> national flag (method of drawing). <strong>Schedule 2:</strong> national anthem. <strong>Schedule 3:</strong> coat of arms. <strong>Schedule 4:</strong> provinces and their districts.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Province</th>
+<th>Capital</th>
+<th>Districts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Koshi</td>
+<td>Biratnagar</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Madhesh</td>
+<td>Janakpur</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Bagmati</td>
+<td>Hetauda</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Gandaki</td>
+<td>Pokhara</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Lumbini</td>
+<td>Deukhuri (Dang)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Karnali</td>
+<td>Birendranagar</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Sudurpashchim</td>
+<td>Godawari (Kailali)</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>77</strong></td>
+</tr>
+</tbody></table>
+<p>Local levels: <strong>753</strong> (6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities, 460 rural municipalities).</p>
+<h2>Reasoning: Order and ranking (30 min)</h2>
+<ul>
+<li>Total = position from left + position from right − 1.</li>
+<li>Position from bottom = total − position from top + 1.</li>
+<li>For comparisons (A &gt; B, C &lt; B…), write a single line from tallest to shortest as you read.</li>
+</ul>
+7:["$","$L12",null,{"day":7,"entry":{"day":7,"date":"2026-12-15","phase":"Study","topic":"DSA: Sorting (all algorithms, complexity and stability), searching, hashing","gk":"Constitution Part 5 and Schedules 1–4","reasoning":"Order and ranking","count":30,"hasNotes":true,"written":true},"data":{"day":7,"date":"2026-12-15","topic":"DSA: Sorting (all algorithms, complexity and stability), searching, hashing","questions":[{"s":"Technical","q":"Which sorting algorithm is stable?","o":["Merge sort","Quick sort","Selection sort","Heap sort"],"a":0,"e":"Merge sort keeps equal keys in their original order."},{"s":"Technical","q":"Maximum number of swaps in selection sort on n elements:","o":["O(n)","O(1)","O(n²)","O(n log n)"],"a":0,"e":"At most n − 1 swaps."},{"s":"Technical","q":"Best-case time of bubble sort with a swap flag:","o":["O(n log n)","O(n²)","O(n)","O(1)"],"a":2,"e":"One pass with no swaps on sorted input."},{"s":"Technical","q":"Worst-case lower bound for comparison-based sorting:","o":["Ω(n)","Ω(n log n)","Ω(n²)","Ω(log n)"],"a":1,"e":"Decision-tree argument."},{"s":"Technical","q":"Extra space used by standard merge sort on arrays:","o":["O(n)","O(log n)","O(n²)","O(1)"],"a":0,"e":"A temporary array for merging."},{"s":"Technical","q":"Which sort is NOT in-place?","o":["Quick sort","Merge sort","Insertion sort","Heap sort"],"a":1,"e":"Array merge sort needs O(n) extra space."},{"s":"Technical","q":"Time complexity of counting sort (keys in range 0..k):","o":["O(n log n)","O(n + k)","O(nk)","O(k log n)"],"a":1,"e":"Count, prefix-sum, place."},{"s":"Technical","q":"Radix sort sorts each digit using a:","o":["Selection sort","Heap sort","Quick sort","Stable sort such as counting sort"],"a":3,"e":"Stability keeps earlier digit order."},{"s":"Technical","q":"Average time of quick sort:","o":["O(n)","O(n log n)","O(log n)","O(n²)"],"a":1,"e":"Balanced partitions on average."},{"s":"Technical","q":"After the first pass of bubble sort (ascending) on 5 1 4 2 8:","o":["1 2 4 5 8","5 1 2 4 8","1 4 2 5 8","1 5 4 2 8"],"a":2,"e":"5 bubbles right past 1, 4 and 2."},{"s":"Technical","q":"Binary search requires the data to be:","o":["Sorted","Unique","Hashed","In a linked list"],"a":0,"e":"It halves a sorted range."},{"s":"Technical","q":"Maximum comparisons for binary search on 1000 elements:","o":["9","500","11","10"],"a":3,"e":"⌊log₂ 1000⌋ + 1 = 10."},{"s":"Technical","q":"Linear probing suffers from:","o":["No clustering","Overflow only","Secondary clustering","Primary clustering"],"a":3,"e":"Runs of filled slots grow together."},{"s":"Technical","q":"Load factor of a hash table is:","o":["n / m","n − m","n × m","m / n"],"a":0,"e":"Keys stored / table size."},{"s":"Technical","q":"h(k) = k mod 10 with linear probing. Insert 12, 22, 32 into an empty table. Where does 32 go?","o":["5","2","3","4"],"a":3,"e":"12→2, 22→3 (2 taken), 32→4 (2 and 3 taken)."},{"s":"Technical","q":"Separate chaining resolves collisions using:","o":["Rehashing only","Arrays of arrays","Linked lists at each slot","Probing"],"a":2,"e":"Colliding keys share a list."},{"s":"Technical","q":"Which open-addressing method causes the least clustering?","o":["Quadratic probing","Chaining","Double hashing","Linear probing"],"a":2,"e":"Step size depends on a second hash."},{"s":"Technical","q":"Average search time in a well-designed hash table:","o":["O(n log n)","O(n)","O(1)","O(log n)"],"a":2,"e":"Constant on average."},{"s":"Technical","q":"Worst-case time of heap sort:","o":["O(n log n)","O(n)","O(log n)","O(n²)"],"a":0,"e":"Always n log n."},{"s":"Technical","q":"Insertion sort is most efficient for:","o":["Small or nearly sorted data","Data on disk","Linked hash tables","Large random data"],"a":0,"e":"Close to O(n) when nearly sorted."},{"s":"GK","q":"Which schedule lists provinces and their districts?","o":["Schedule 3","Schedule 1","Schedule 5","Schedule 4"],"a":3,"e":"Schedule 4."},{"s":"GK","q":"Capital of Karnali Province:","o":["Surkhet (Birendranagar)","Jumla","Dang","Dhangadhi"],"a":0,"e":"Birendranagar, Surkhet."},{"s":"GK","q":"Number of districts in Koshi Province:","o":["12","13","14","16"],"a":2,"e":"14 districts."},{"s":"GK","q":"Under Article 56, the main structure of the State has how many levels?","o":["7","3","4","2"],"a":1,"e":"Federation, province, local."},{"s":"GK","q":"Residual powers belong to:","o":["All three jointly","The federation","Local levels","Provinces"],"a":1,"e":"Article 58."},{"s":"Reasoning","q":"Ram is 7th from the left and 12th from the right. How many are in the row?","o":["17","20","19","18"],"a":3,"e":"7 + 12 − 1 = 18."},{"s":"Reasoning","q":"In a class of 40, Sita is 15th from the top. Her rank from the bottom:","o":["27","24","26","25"],"a":2,"e":"40 − 15 + 1 = 26."},{"s":"Reasoning","q":"A is taller than B, B is taller than C, and D is taller than A. Who is tallest?","o":["B","D","A","C"],"a":1,"e":"D > A > B > C."},{"s":"Reasoning","q":"Hari is 10th from the top and 25th from the bottom. Number of students:","o":["36","34","33","35"],"a":1,"e":"10 + 25 − 1 = 34."},{"s":"Reasoning","q":"P > Q, R < Q, S > P, T < R. Who is the smallest?","o":["R","Q","P","T"],"a":3,"e":"S > P > Q > R > T."}],"notes":"$13","gk":"Constitution Part 5 and Schedules 1–4","reasoning":"Order and ranking","written":{"q":"Explain quick sort with an example using 35, 50, 15, 25, 80, 20, 90, 45. Analyse its best, average and worst cases. How can the worst case be avoided? (5 + 4 + 1)","qHtml":"<p>Explain quick sort with an example using 35, 50, 15, 25, 80, 20, 90, 45. Analyse its best, average and worst cases. How can the worst case be avoided? (5 + 4 + 1)</p>\n","outlineHtml":"<ol>\n<li><strong>Idea:</strong> divide and conquer. Choose a pivot, partition so smaller elements go left and larger go right, then sort both parts recursively.</li>\n<li><strong>Example (pivot = first element 35):</strong> elements smaller than 35 are 15, 25, 20; larger are 50, 80, 90, 45. After partitioning, 35 is in its final position (4th). Recurse on (15, 25, 20) → 15 20 25 and on (50, 80, 90, 45) → 45 50 80 90. <strong>Result: 15 20 25 35 45 50 80 90.</strong> Show each partition step with i and j pointers.</li>\n<li><strong>Analysis:</strong> best and average T(n) = 2T(n/2) + n = O(n log n); worst T(n) = T(n−1) + n = O(n²) when the pivot is always the smallest or largest (sorted input). Space O(log n) average for recursion.</li>\n<li><strong>Avoiding worst case:</strong> random pivot or median-of-three.</li>\n</ol>\n<p><strong>Marking guide:</strong> algorithm 2, worked example 3, three cases 4, remedy 1.</p>\n"},"notesHtml":"$14"}}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+15:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Day 7 | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L15","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

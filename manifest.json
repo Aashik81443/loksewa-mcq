@@ -1,9 +1,10 @@
 {
   "name": "Lok Sewa Computer Engineer Prep",
   "short_name": "LokSewa Prep",
-  "start_url": "./",
+  "start_url": "/loksewa-mcq/",
+  "scope": "/loksewa-mcq/",
   "display": "standalone",
-  "background_color": "#f5f7fa",
-  "theme_color": "#0b3d6e",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#f6f7f9",
+  "theme_color": "#003893",
+  "icons": [{ "src": "/loksewa-mcq/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

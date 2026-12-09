@@ -1,0 +1,150 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","day","6",""],"i":false,"f":[[["",{"children":["day",{"children":[["day","6","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["day",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["day","6","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:I[5007,["619","static/chunks/619-ba102abea3e3d0e4.js","692","static/chunks/692-93cf66d4501b909b.js","304","static/chunks/app/day/%5Bday%5D/page-df7ba27cd8b9e01e.js"],"default"]
+13:Tfb9,## Technical: Balanced trees and Huffman coding (2.5 hrs)
+
+### 1. AVL tree
+- Self-balancing BST. **Balance factor = height(left) − height(right) ∈ {−1, 0, +1}** for every node.
+- Height is O(log n), so search, insert and delete are **O(log n)**.
+- **Rotations** after insertion (find the first unbalanced node from the new node upwards):
+
+| Case | Where the new node went | Fix |
+|---|---|---|
+| LL | left subtree of left child | single **right** rotation |
+| RR | right subtree of right child | single **left** rotation |
+| LR | right subtree of left child | left rotation on child, then right rotation on node |
+| RL | left subtree of right child | right rotation on child, then left rotation on node |
+
+- Minimum nodes in an AVL tree of height h: N(h) = N(h−1) + N(h−2) + 1, with N(0) = 1, N(1) = 2 → 1, 2, 4, 7, 12, 20…
+
+### 2. Red-black tree
+1. Every node is red or black. 2. Root is black. 3. NIL leaves are black. 4. A red node has only black children (no two reds in a row). 5. Every path from a node to its NIL leaves has the same number of black nodes (black height).
+- Height ≤ 2 log₂(n + 1); longest path ≤ 2 × shortest. Fewer rotations than AVL on insert/delete; AVL is more strictly balanced (faster lookups).
+- Used in Java TreeMap, C++ std::map, Linux scheduler.
+
+### 3. 2-3 tree
+Each internal node has 2 children (1 key) or 3 children (2 keys); **all leaves at the same level**. Insertion splits full nodes upward.
+
+### 4. Splay tree
+Self-adjusting BST: every access moves the node to the root by **splaying** (zig, zig-zig, zig-zag). No balance information stored. **Amortised O(log n)**; good when recently used items are accessed again.
+
+### 5. B-tree and B+ tree (disk-based indexing)
+- **B-tree of order m:** at most m children and **m − 1 keys** per node; every non-root internal node has at least ⌈m/2⌉ children; root has at least 2 children (if not a leaf); all leaves at the same level.
+- **B+ tree:** all records (data pointers) are in the **leaves**; internal nodes hold only keys for routing; **leaves are linked**, so range queries and sequential access are fast. Used in DBMS indexes and file systems.
+
+### 6. Huffman coding (greedy)
+1. Make a leaf for each character with its frequency; put all in a min-heap.
+2. Repeat: remove the two smallest, join them under a new node whose frequency is their sum, insert it back.
+3. Left edge = 0, right edge = 1; read codes from root to leaf.
+- Gives **prefix codes** (no code is a prefix of another), optimal for given frequencies. Time **O(n log n)**.
+- Example (a 5, b 9, c 12, d 13, e 16, f 45): f gets a 1-bit code; total cost 224 bits versus 300 with fixed 3-bit codes.
+
+## GK: Constitution Part 4, Directive principles, policies and obligations (Articles 49–55) (30 min)
+
+- **Art. 49:** These are guiding principles for the State.
+- **Art. 50:** Directive principles: political, social and cultural, economic, and international relations objectives (e.g. a welfare state, socialism-oriented economy).
+- **Art. 51:** **Policies of the State** (a long list: national unity and security, political and governance system, social and cultural transformation, economy and industry, agriculture and land reform, development, natural resources, basic needs, labour, social justice, justice and good governance, tourism, international relations).
+- **Art. 52:** Obligations of the State to protect and promote fundamental rights and implement directive principles.
+- **Art. 53:** Government submits an **annual report to the President**, who sends it to the Federal Parliament.
+- **Art. 54:** A committee of the Federal Parliament monitors implementation.
+- **Art. 55:** These are **not enforceable in court** (no question can be raised in any court).
+
+## Reasoning: Coding-decoding (30 min)
+
+Types: letter shift (+1, −3), reverse alphabet (A↔Z), reversed word, letter-to-number (sum of positions), symbol substitution, and "if A is called B" chains. Write the alphabet with positions on your rough sheet before starting.
+14:T12e1,<h2>Technical: Balanced trees and Huffman coding (2.5 hrs)</h2>
+<h3>1. AVL tree</h3>
+<ul>
+<li>Self-balancing BST. <strong>Balance factor = height(left) − height(right) ∈ {−1, 0, +1}</strong> for every node.</li>
+<li>Height is O(log n), so search, insert and delete are <strong>O(log n)</strong>.</li>
+<li><strong>Rotations</strong> after insertion (find the first unbalanced node from the new node upwards):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where the new node went</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LL</td>
+<td>left subtree of left child</td>
+<td>single <strong>right</strong> rotation</td>
+</tr>
+<tr>
+<td>RR</td>
+<td>right subtree of right child</td>
+<td>single <strong>left</strong> rotation</td>
+</tr>
+<tr>
+<td>LR</td>
+<td>right subtree of left child</td>
+<td>left rotation on child, then right rotation on node</td>
+</tr>
+<tr>
+<td>RL</td>
+<td>left subtree of right child</td>
+<td>right rotation on child, then left rotation on node</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Minimum nodes in an AVL tree of height h: N(h) = N(h−1) + N(h−2) + 1, with N(0) = 1, N(1) = 2 → 1, 2, 4, 7, 12, 20…</li>
+</ul>
+<h3>2. Red-black tree</h3>
+<ol>
+<li>Every node is red or black. 2. Root is black. 3. NIL leaves are black. 4. A red node has only black children (no two reds in a row). 5. Every path from a node to its NIL leaves has the same number of black nodes (black height).</li>
+</ol>
+<ul>
+<li>Height ≤ 2 log₂(n + 1); longest path ≤ 2 × shortest. Fewer rotations than AVL on insert/delete; AVL is more strictly balanced (faster lookups).</li>
+<li>Used in Java TreeMap, C++ std::map, Linux scheduler.</li>
+</ul>
+<h3>3. 2-3 tree</h3>
+<p>Each internal node has 2 children (1 key) or 3 children (2 keys); <strong>all leaves at the same level</strong>. Insertion splits full nodes upward.</p>
+<h3>4. Splay tree</h3>
+<p>Self-adjusting BST: every access moves the node to the root by <strong>splaying</strong> (zig, zig-zig, zig-zag). No balance information stored. <strong>Amortised O(log n)</strong>; good when recently used items are accessed again.</p>
+<h3>5. B-tree and B+ tree (disk-based indexing)</h3>
+<ul>
+<li><strong>B-tree of order m:</strong> at most m children and <strong>m − 1 keys</strong> per node; every non-root internal node has at least ⌈m/2⌉ children; root has at least 2 children (if not a leaf); all leaves at the same level.</li>
+<li><strong>B+ tree:</strong> all records (data pointers) are in the <strong>leaves</strong>; internal nodes hold only keys for routing; <strong>leaves are linked</strong>, so range queries and sequential access are fast. Used in DBMS indexes and file systems.</li>
+</ul>
+<h3>6. Huffman coding (greedy)</h3>
+<ol>
+<li>Make a leaf for each character with its frequency; put all in a min-heap.</li>
+<li>Repeat: remove the two smallest, join them under a new node whose frequency is their sum, insert it back.</li>
+<li>Left edge = 0, right edge = 1; read codes from root to leaf.</li>
+</ol>
+<ul>
+<li>Gives <strong>prefix codes</strong> (no code is a prefix of another), optimal for given frequencies. Time <strong>O(n log n)</strong>.</li>
+<li>Example (a 5, b 9, c 12, d 13, e 16, f 45): f gets a 1-bit code; total cost 224 bits versus 300 with fixed 3-bit codes.</li>
+</ul>
+<h2>GK: Constitution Part 4, Directive principles, policies and obligations (Articles 49–55) (30 min)</h2>
+<ul>
+<li><strong>Art. 49:</strong> These are guiding principles for the State.</li>
+<li><strong>Art. 50:</strong> Directive principles: political, social and cultural, economic, and international relations objectives (e.g. a welfare state, socialism-oriented economy).</li>
+<li><strong>Art. 51:</strong> <strong>Policies of the State</strong> (a long list: national unity and security, political and governance system, social and cultural transformation, economy and industry, agriculture and land reform, development, natural resources, basic needs, labour, social justice, justice and good governance, tourism, international relations).</li>
+<li><strong>Art. 52:</strong> Obligations of the State to protect and promote fundamental rights and implement directive principles.</li>
+<li><strong>Art. 53:</strong> Government submits an <strong>annual report to the President</strong>, who sends it to the Federal Parliament.</li>
+<li><strong>Art. 54:</strong> A committee of the Federal Parliament monitors implementation.</li>
+<li><strong>Art. 55:</strong> These are <strong>not enforceable in court</strong> (no question can be raised in any court).</li>
+</ul>
+<h2>Reasoning: Coding-decoding (30 min)</h2>
+<p>Types: letter shift (+1, −3), reverse alphabet (A↔Z), reversed word, letter-to-number (sum of positions), symbol substitution, and &quot;if A is called B&quot; chains. Write the alphabet with positions on your rough sheet before starting.</p>
+7:["$","$L12",null,{"day":6,"entry":{"day":6,"date":"2026-12-14","phase":"Study","topic":"DSA: AVL, 2-3, red-black, splay, B/B+ trees, Huffman coding","gk":"Constitution Part 4: directive principles and policies","reasoning":"Coding-decoding","count":30,"hasNotes":true,"written":true},"data":{"day":6,"date":"2026-12-14","topic":"DSA: AVL, 2-3, red-black, splay, B/B+ trees, Huffman coding","questions":[{"s":"Technical","q":"Allowed balance factors in an AVL tree:","o":["−2 to +2","Any value","0 only","−1, 0, +1"],"a":3,"e":"|height(left) − height(right)| ≤ 1."},{"s":"Technical","q":"A node becomes unbalanced after insertion into the right subtree of its right child. Fix:","o":["Single right rotation","Left-right rotation","Right-left rotation","Single left rotation"],"a":3,"e":"RR case → single left rotation."},{"s":"Technical","q":"An LR imbalance is fixed by:","o":["Left rotation on the child, then right rotation on the node","Right rotation on the child, then left rotation on the node","One left rotation","One right rotation"],"a":0,"e":"Double rotation."},{"s":"Technical","q":"Height of an AVL tree with n nodes:","o":["O(1)","O(n)","O(√n)","O(log n)"],"a":3,"e":"AVL trees stay balanced."},{"s":"Technical","q":"Minimum number of nodes in an AVL tree of height 3 (root at height 0):","o":["7","4","8","5"],"a":0,"e":"N(h) = N(h−1) + N(h−2) + 1: 1, 2, 4, 7."},{"s":"Technical","q":"The root of a red-black tree is always:","o":["Uncoloured","Red","Black","Either"],"a":2,"e":"Property 2."},{"s":"Technical","q":"In a red-black tree, a red node cannot have:","o":["A black child","A red child","NIL children","A parent"],"a":1,"e":"No two consecutive red nodes."},{"s":"Technical","q":"In which tree is the longest root-to-leaf path at most twice the shortest?","o":["Splay tree","Red-black tree","Binary search tree","Heap"],"a":1,"e":"Consequence of the red-black properties."},{"s":"Technical","q":"Maximum keys in a node of a B-tree of order 5:","o":["3","5","4","6"],"a":2,"e":"m − 1 = 4."},{"s":"Technical","q":"Minimum children of a non-root internal node in a B-tree of order 5:","o":["2","3","5","4"],"a":1,"e":"⌈5/2⌉ = 3."},{"s":"Technical","q":"How does a B+ tree differ from a B-tree?","o":["All data is in leaves, and leaves are linked","It is not balanced","Keys are unsorted","It has no leaves"],"a":0,"e":"Internal nodes only route; linked leaves make range scans easy."},{"s":"Technical","q":"B-trees and B+ trees are mainly used in:","o":["Graphics","Compilers","Network routing","Database indexes and file systems"],"a":3,"e":"They minimise disk reads."},{"s":"Technical","q":"The operation that moves an accessed node to the root of a splay tree is:","o":["Splaying","Rotation","Heapify","Rehashing"],"a":0,"e":"Splaying uses zig, zig-zig and zig-zag steps."},{"s":"Technical","q":"Amortised time per operation in a splay tree:","o":["O(n)","O(log n)","O(n log n)","O(1)"],"a":1,"e":"Over a sequence of operations."},{"s":"Technical","q":"In a 2-3 tree:","o":["Nodes have up to 5 keys","It is not a search tree","Every node has 3 children","All leaves are at the same level"],"a":3,"e":"It is perfectly height-balanced."},{"s":"Technical","q":"Huffman coding is an example of:","o":["Backtracking","Divide and conquer","Greedy algorithm","Dynamic programming"],"a":2,"e":"Always merge the two least frequent nodes."},{"s":"Technical","q":"Huffman codes are:","o":["Prefix codes","Parity codes","Gray codes","Fixed-length codes"],"a":0,"e":"No code is a prefix of another."},{"s":"Technical","q":"Frequencies a:5, b:9, c:12, d:13, e:16, f:45. Length of Huffman code for f:","o":["2","1","3","4"],"a":1,"e":"f (45) is joined last with the subtree of the rest (55), so it sits one level below the root."},{"s":"Technical","q":"Time to build Huffman codes for n characters using a min-heap:","o":["O(n log n)","O(n)","O(log n)","O(n²)"],"a":0,"e":"n − 1 merges, each O(log n)."},{"s":"Technical","q":"Which tree is more strictly balanced, giving faster lookups?","o":["AVL","Splay","Skewed BST","Red-black"],"a":0,"e":"AVL keeps |balance| ≤ 1."},{"s":"GK","q":"Directive principles, policies and obligations of the State are in Part:","o":["7","4","5","3"],"a":1,"e":"Part 4 (Articles 49–55)."},{"s":"GK","q":"Can a court enforce the directive principles?","o":["Only the Supreme Court","No, Article 55 bars it","Only High Courts","Yes, through writs"],"a":1,"e":"They are non-justiciable."},{"s":"GK","q":"The annual report on implementing directive principles goes to:","o":["The Prime Minister","The Speaker","The President","The Chief Justice"],"a":2,"e":"Article 53; the President sends it to Parliament."},{"s":"GK","q":"Obligations of the State are in:","o":["Article 54","Article 50","Article 52","Article 51"],"a":2,"e":"Article 52."},{"s":"GK","q":"Policies of the State are listed in:","o":["Article 49","Article 53","Article 51","Article 50"],"a":2,"e":"Article 51."},{"s":"Reasoning","q":"If COMPUTER is coded DPNQVUFS, how is NETWORK coded?","o":["OFUXPSL","ODUXPSL","MFUXPSL","OFUXPQL"],"a":0,"e":"Each letter +1."},{"s":"Reasoning","q":"If CAT = 24 (sum of letter positions), DOG = ?","o":["24","27","26","25"],"a":2,"e":"D4 + O15 + G7 = 26."},{"s":"Reasoning","q":"If MONDAY is written YADNOM, how is FRIDAY written?","o":["FRIDAY","YADRIF","YDAIRF","YADIRF"],"a":3,"e":"The word is reversed."},{"s":"Reasoning","q":"If PEN is coded MBK, how is INK coded?","o":["FKI","FKH","GKH","FJH"],"a":1,"e":"Each letter −3: I→F, N→K, K→H."},{"s":"Reasoning","q":"If sky is called sea, sea is called water, and water is called air, where do fish live?","o":["Sky","Sea","Water","Air"],"a":3,"e":"Fish live in water, which is called air."}],"notes":"$13","gk":"Constitution Part 4: directive principles and policies","reasoning":"Coding-decoding","written":{"q":"What is an AVL tree? Why is it needed? Construct an AVL tree by inserting 10, 20, 30, 40, 50, 25 in order, naming each rotation. (2 + 2 + 6)","qHtml":"<p>What is an AVL tree? Why is it needed? Construct an AVL tree by inserting 10, 20, 30, 40, 50, 25 in order, naming each rotation. (2 + 2 + 6)</p>\n","outlineHtml":"<ol>\n<li><strong>Definition:</strong> height-balanced BST with balance factor −1, 0 or +1 at every node.</li>\n<li><strong>Need:</strong> an ordinary BST can become skewed (O(n)); AVL keeps O(log n).</li>\n<li><strong>Construction:</strong><ul>\n<li>Insert 10, 20, 30 → 10 has BF −2 (RR) → <strong>left rotation at 10</strong> → 20(10, 30).</li>\n<li>Insert 40 → right of 30. Insert 50 → 30 has BF −2 (RR) → <strong>left rotation at 30</strong> → 20(10, 40(30, 50)).</li>\n<li>Insert 25 → left of 30. Node 20 has BF −2; path is right then left (RL) → <strong>right rotation at 40, then left rotation at 20</strong>.</li>\n<li><strong>Final tree:</strong> root 30; left child 20 (children 10, 25); right child 40 (right child 50).</li>\n</ul>\n</li>\n</ol>\n<p><strong>Marking guide:</strong> definition and need 4, each correct rotation with drawing 2 (three rotations).</p>\n"},"notesHtml":"$14"}}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+15:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Day 6 | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L15","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

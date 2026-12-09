@@ -1,0 +1,107 @@
+1:"$Sreact.fragment"
+2:I[5473,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+3:I[9766,[],""]
+4:I[8924,[],""]
+5:I[2619,["619","static/chunks/619-ba102abea3e3d0e4.js","527","static/chunks/app/guide/%5Bslug%5D/page-06be7ec8d058b272.js"],""]
+6:I[1194,["619","static/chunks/619-ba102abea3e3d0e4.js","177","static/chunks/app/layout-7426ceca4bb8e642.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","style"]
+0:{"P":null,"b":"QNF47RJfdlbzwqeoI9P9A","p":"/loksewa-mcq","c":["","guide","writing",""],"i":false,"f":[[["",{"children":["guide",{"children":[["slug","writing","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loksewa-mcq/_next/static/css/28da18f774e8cec8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","div",null,{"className":"shell","children":[["$","$L2",null,{}],["$","main",null,{"className":"main","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","h1",null,{"children":"Page not found"}],["$","$L5",null,{"className":"btn","href":"/","children":"Go to Today"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],["$","$L6",null,{}]]}]}]]}],{"children":["guide",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["slug","writing","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L7",null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+12:Tf28,<p>The syllabus asks for <strong>your own views and reasoning</strong>, not just facts. Budget ~25 minutes.</p>
+<h2>Essay structure</h2>
+<ol>
+<li><strong>Introduction</strong> (3–4 lines): define the topic; why it matters for Nepal.</li>
+<li><strong>Current status in Nepal:</strong> 1–2 facts with years (policies, figures).</li>
+<li><strong>Opportunities / benefits</strong> (4–5 points).</li>
+<li><strong>Challenges</strong> (4–5 points: infrastructure, skills, budget, law, security).</li>
+<li><strong>Recommendations</strong> (4–5 concrete points). This is where marks are won.</li>
+<li><strong>Conclusion</strong> (2–3 lines).</li>
+</ol>
+<h2>Proposal structure</h2>
+<p>Background · problem statement · objectives · scope · proposed solution and architecture (diagram) · methodology · timeline · estimated budget · expected outcomes · risks and mitigation.</p>
+<h2>Policy facts to quote</h2>
+<table>
+<thead>
+<tr>
+<th>Policy / law</th>
+<th>Year</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Electronic Transactions Act</td>
+<td>2063 BS (2006)</td>
+<td>Legal basis for e-records, digital signatures, cybercrime</td>
+</tr>
+<tr>
+<td>National ICT Policy</td>
+<td>2072 BS (2015)</td>
+<td>ICT for development; NPCERT</td>
+</tr>
+<tr>
+<td>Digital Nepal Framework 1.0</td>
+<td>2076 BS (2019)</td>
+<td>8 sectors, 80 initiatives</td>
+</tr>
+<tr>
+<td>National Cyber Security Policy</td>
+<td>2080 BS (2023)</td>
+<td>9 strategies, 72 work plans</td>
+</tr>
+<tr>
+<td>Digital Nepal Framework 2.0 (draft)</td>
+<td>2081 BS</td>
+<td>AI as key tool; IT exports</td>
+</tr>
+<tr>
+<td>National AI Policy</td>
+<td>2082 BS (2025)</td>
+<td>National AI Centre, AI Regulation Council, AI centres of excellence in provinces</td>
+</tr>
+<tr>
+<td>Budget 2083/84</td>
+<td>2083 BS</td>
+<td>Sovereign AI Compute Center</td>
+</tr>
+<tr>
+<td>Federal Civil Service Bill</td>
+<td>2083 BS</td>
+<td>Proposed Nepal IT Service</td>
+</tr>
+</tbody></table>
+<p>Cybercrime: Nepal Police Cyber Bureau recorded 19,730 FIRs in FY 2080/81, about ten times five years earlier.</p>
+<h2>Topics to practise</h2>
+<ol>
+<li>AI in public service delivery and Nepal&#39;s AI Policy 2082</li>
+<li>Cybersecurity of government systems</li>
+<li>Data sovereignty, the Government Integrated Data Center and cloud</li>
+<li>E-governance and national digital ID (Nagarik App)</li>
+<li>Digital payments and fintech regulation</li>
+<li>IT exports and outsourcing</li>
+<li>Social media regulation vs freedom of expression</li>
+<li>Open source software in government</li>
+<li>Urban-rural digital divide</li>
+<li>ICT in disaster management</li>
+<li>Proposal: digitising a municipality&#39;s services</li>
+<li>Proposal: a national cybersecurity operations centre</li>
+</ol>
+<h2>Sample outline: &quot;AI in public service delivery in Nepal&quot;</h2>
+<ul>
+<li><strong>Intro:</strong> AI = systems that learn from data to predict, classify or generate; can make services faster and fairer.</li>
+<li><strong>Status:</strong> National AI Policy 2082; budget 2083/84 announces a Sovereign AI Compute Center; Nagarik App and digital ID as data foundations.</li>
+<li><strong>Opportunities:</strong> chatbots for citizen queries in Nepali; fraud detection in tax and social security; crop and disaster prediction; health diagnosis support in rural areas; document digitisation (OCR of land records).</li>
+<li><strong>Challenges:</strong> poor data quality and silos; few AI skills in government; privacy law gaps; bias; compute and electricity cost; cybersecurity.</li>
+<li><strong>Recommendations:</strong> data-sharing standards and a data protection law; pilot projects with clear metrics; AI training for officers; partner with universities; ethics and audit framework; Nepali-language datasets.</li>
+<li><strong>Conclusion:</strong> start small, measure, scale; AI should support, not replace, accountable decisions.</li>
+</ul>
+7:["$","div",null,{"children":[["$","$L5",null,{"className":"back","href":"/guide/","children":[["$","svg",null,{"ref":"$undefined","xmlns":"http://www.w3.org/2000/svg","width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-chevron-left","children":[["$","path","1wnfg3",{"d":"m15 18-6-6 6-6"}],"$undefined"]}],"Guide"]}],["$","h1",null,{"children":"Technical writing (10 marks)"}],["$","article",null,{"className":"prose","dangerouslySetInnerHTML":{"__html":"$12"}}]]}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003893"}]]
+9:null
+13:I[622,[],"IconMark"]
+b:{"metadata":[["$","title","0",{"children":"Technical writing (10 marks) | Lok Sewa Prep"}],["$","meta","1",{"name":"description","content":"Daily notes, MCQs and written practice for the Lok Sewa Aayog Computer Engineer exam."}],["$","link","2",{"rel":"manifest","href":"/loksewa-mcq/manifest.json","crossOrigin":"$undefined"}],["$","link","3",{"rel":"icon","href":"/loksewa-mcq/icon.svg"}],["$","link","4",{"rel":"apple-touch-icon","href":"/loksewa-mcq/icon.svg"}],["$","$L13","5",{}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"
