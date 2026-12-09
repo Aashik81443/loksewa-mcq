@@ -1,7 +1,12 @@
-# Lok Sewa Computer Engineer MCQ Practice
+# Lok Sewa Computer Engineer Prep
 
-A simple phone-friendly website for daily MCQ practice for the Lok Sewa Aayog Computer Engineer exam (Paper I: 2083/12/03, Paper II: 2083/12/04).
+A phone-friendly study app (notes, MCQs and written practice) for the Lok Sewa Aayog Computer Engineer exam (Paper I: 2083/12/03, Paper II: 2083/12/04).
 
+- Daily notes for every topic, GK unit and reasoning type
+- Written (subjective) question for each day with answer outline; type your answer and it is saved
+- Guide: exam overview, full syllabus, strategy, GK quick facts, technical writing, case study, interview
+- "My mistakes": retry every wrong answer across all days
+- Offline mode: tap "Save everything for offline use" once
 - Practice mode (answer shown after each question) and timed Exam mode (54 seconds per question, like Paper I)
 - Negative marking: +1 correct, −0.2 wrong, 0 skipped
 - Saves your best score and wrong answers on your phone; "Retry wrong" button
@@ -28,7 +33,8 @@ A simple phone-friendly website for daily MCQ practice for the Lok Sewa Aayog Co
 
 Each new weekly batch adds files to `data/`:
 
-- `data/dayNNN.json` — that day's questions
+- `data/dayNNN.json` — that day's notes, questions and written question
+- `data/guide.json` — guide pages
 - `data/index.json` — updated list of days
 
 Copy the new `data` folder over the old one, then `git add . && git commit -m "Add week N" && git push`. Your saved scores stay on your phone.
