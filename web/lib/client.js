@@ -31,9 +31,9 @@ export function useStore(key, initial) {
 
 export async function saveOffline(index, onProgress) {
   if (!("caches" in window)) throw new Error("unsupported");
-  const pages = ["/", "/days/", "/guide/", "/written/", "/mistakes/",
+  const pages = ["/", "/days/", "/guide/", "/written/", "/mistakes/", "/practice/", "/settings/",
     ...index.filter(d => d.count).map(d => `/day/${d.day}/`)].map(p => BASE + p);
-  const data = [`${BASE}/data/index.json`, ...index.filter(d => d.count).map(d => `${BASE}/data/day${pad(d.day)}.json`)];
+  const data = [`${BASE}/data/index.json`, `${BASE}/data/gk-bank.json`, ...index.filter(d => d.count).map(d => `${BASE}/data/day${pad(d.day)}.json`)];
   const c = await caches.open("lsprep-v2");
   const assets = new Set();
   let n = 0; const total = pages.length + data.length;

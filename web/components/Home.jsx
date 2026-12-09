@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, ListChecks, PenLine, ChevronRight, CircleCheck, RotateCcw, Download, ClipboardList, Newspaper } from "lucide-react";
+import { BookOpen, ListChecks, PenLine, ChevronRight, CircleCheck, RotateCcw, Download, ClipboardList, Newspaper, Landmark } from "lucide-react";
 import { useStore, todayISO, daysLeft, fmtDate, saveOffline } from "@/lib/client";
 
 export default function Home({ index }) {
@@ -80,6 +80,7 @@ export default function Home({ index }) {
 
       <div className="list">
         {mistakes > 0 && <Link className="row" href="/mistakes/"><span className="ic"><RotateCcw size={19} /></span><span className="tx"><b>Fix my mistakes</b><small>{mistakes} wrong or skipped questions across all days</small></span><ChevronRight className="go" size={20} /></Link>}
+        <Link className="row" href="/practice/?s=GK"><span className="ic"><Landmark size={19} /></span><span className="tx"><b>Practice by subject</b><small>GK, Reasoning or Technical questions from all days, plus the GK bank</small></span><ChevronRight className="go" size={20} /></Link>
         <Link className="row" href="/guide/current-affairs/"><span className="ic"><Newspaper size={19} /></span><span className="tx"><b>GK quick facts</b><small>Current affairs, constitution, census, 16th Plan</small></span><ChevronRight className="go" size={20} /></Link>
         <Link className="row" href="/guide/exam/"><span className="ic"><ClipboardList size={19} /></span><span className="tx"><b>Exam rules and marking</b><small>Structure, weightage, negative marking</small></span><ChevronRight className="go" size={20} /></Link>
         <button className="row" onClick={offline}><span className="ic"><Download size={19} /></span><span className="tx"><b>Save for offline use</b><small>{off || "Download every ready day so the app works without internet"}</small></span></button>

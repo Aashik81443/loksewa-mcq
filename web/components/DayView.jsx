@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { BookOpen, ListChecks, PenLine, ChevronLeft, CircleCheck, Circle, Play, Shuffle, RotateCcw, Timer, GraduationCap, ChevronDown } from "lucide-react";
+import { BookOpen, ListChecks, PenLine, ChevronLeft, CircleCheck, Circle, Play, Shuffle, RotateCcw, Timer, GraduationCap, ChevronDown, Landmark, Brain, Cpu } from "lucide-react";
 import Quiz from "@/components/Quiz";
 import { useStore, fmtDate, SECONDS_PER_Q } from "@/lib/client";
 
@@ -83,6 +83,15 @@ export default function DayView({ day, entry, data }) {
         <button className="btn" onClick={() => start(qs.map((_, i) => i))}><Play size={18} />Start all {n} questions</button>
         {r && r.wrong && r.wrong.length > 0 && <button className="btn ghost" onClick={() => start(r.wrong.filter(k => typeof k === "number"))}><RotateCcw size={18} />Retry my {r.wrong.length} missed</button>}
         <button className="btn ghost" onClick={() => start(qs.map((_, i) => i).sort(() => Math.random() - .5))}><Shuffle size={18} />Start in random order</button>
+        <h2>Practise one section</h2>
+        <div className="list">
+          {[["Technical", "Technical", Cpu], ["GK", "General Awareness (GK)", Landmark], ["Reasoning", "Reasoning", Brain]].map(([sec, name, I]) => {
+            const idx = qs.map((q, i) => q.s === sec ? i : -1).filter(i => i >= 0);
+            return idx.length ? <button key={sec} className="row" onClick={() => start(idx)}><span className="ic"><I size={19} /></span>
+              <span className="tx"><b>{name}</b><small>{idx.length} questions from today</small></span><Play className="go" size={18} /></button> : null;
+          })}
+          <Link className="row" href="/practice/?s=GK"><span className="ic"><Landmark size={19} /></span><span className="tx"><b>More GK practice</b><small>GK question bank and every day's GK questions</small></span><ChevronDown className="go" size={18} style={{ transform: "rotate(-90deg)" }} /></Link>
+        </div>
       </>}
 
       {tab === "written" && (data.written ? <>
